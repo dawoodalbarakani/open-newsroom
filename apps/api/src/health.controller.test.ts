@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { HealthController } from "./health.controller";
 
-describe("health response contract", () => {
-  it("uses the stable healthy status and service identifier", () => {
-    const response = { status: "ok", service: "open-newsroom-api" };
+describe("HealthController", () => {
+  it("returns the stable healthy status and service identifier", () => {
+    const response = new HealthController().getHealth();
     expect(response).toEqual({ status: "ok", service: "open-newsroom-api" });
   });
 });
