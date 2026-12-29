@@ -61,4 +61,17 @@ export class AuthService {
       accessToken: await this.issueToken(user.id), tokenType: "Bearer", expiresIn: 3600,
     };
   }
+
+  async getSession(userId: string) {
+    const [user] = await this.database.db.select({
+      id: users.id, email: users.email, displayName: users.displayName,
+    }).from(users).where(eq(users.id, userId)).limit(1);
+    if (!user) throw new UnauthorizedException("Session user no longer exists");
+    const memberships = await this.database.db.select({
+      id: organizations.id, name: organizations.name, slug: organizations.slug, role: organizationMemberships.role,
+    }).from(organizationMemberships)
+      .innerJoin(organizations, eq(organizations.id, organizationMemberships.organizationId))
+      .where(eq(organizationMemberships.userId, userId));
+    return { user, organizations: memberships };
+  }
 }
