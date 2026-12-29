@@ -9,23 +9,17 @@ import "./section.css";
 import "./stories.css";
 import { StudioSectionPlaceholder } from "@/components/studio-section-placeholder";
 
-const sections = {
-  stories: { title: "Stories", description: "Create, review and publish newsroom content.", icon: FolderOpen, next: "The story list will appear here when the content API is connected." },
-  media: { title: "Media library", description: "Keep images and documents organized for every story.", icon: Image, next: "Media uploads and asset management are part of the next integration phase." },
-  team: { title: "Team", description: "Manage newsroom members and editorial roles.", icon: Users, next: "Team management will use the organization membership API." },
-  settings: { title: "Settings", description: "Configure your newsroom identity and publishing preferences.", icon: Settings2, next: "Branding, localization and publishing settings are being prepared." },
-  help: { title: "Help center", description: "Guides for running an independent newsroom.", icon: FolderOpen, next: "Documentation and guided onboarding will be added here." },
-} as const;
+const sections = ["stories", "media", "team", "settings", "help"] as const;
 
-type Section = keyof typeof sections;
+type Section = (typeof sections)[number];
 
 export function generateStaticParams() {
-  return Object.keys(sections).map((section) => ({ section }));
+  return sections.map((section) => ({ section }));
 }
 
 export default async function StudioSectionPage({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
-  if (!(section in sections)) notFound();
+  if (!sections.includes(section as Section)) notFound();
   if (section === "stories") {
     return <StudioAuthGate>
       <main className="studio-shell">
