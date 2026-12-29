@@ -100,7 +100,7 @@ export function StudioStories({ initialCreateOpen = false }: { initialCreateOpen
     <div className="studio-content stories-page" dir={ar ? "rtl" : "ltr"} lang={uiLocale}>
       <div className="page-heading stories-heading">
         <div><p className="studio-kicker">{copy.kicker}</p><h1>{copy.title}</h1><p>{copy.description}</p></div>
-        <Button onClick={() => { setCreating((value) => !value); setCreateError(""); }}><FilePlus2 size={15} />{copy.newStory}</Button>
+        <Button onClick={() => { setCreating((value) => !value); setCreateError(""); }} disabled={submitting}><FilePlus2 size={15} />{copy.newStory}</Button>
       </div>
 
       {creating && <Card className="story-create-card"><CardContent>
