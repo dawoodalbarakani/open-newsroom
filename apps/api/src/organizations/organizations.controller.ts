@@ -118,17 +118,18 @@ export class OrganizationsController {
   @UseGuards(OrganizationAccessGuard)
   @RequireOrganizationAction("audit.read")
   async listAuditLogs(@CurrentOrganization() organization: { id: string }) {
-    return this.database.withOrganizationScope(organization.id, async (tx) => {\n      const events = await tx.select({
-      id: organizationAuditLogs.id, actorUserId: organizationAuditLogs.actorUserId,
-      action: organizationAuditLogs.action, targetMembershipId: organizationAuditLogs.targetMembershipId,
-      details: organizationAuditLogs.details, createdAt: organizationAuditLogs.createdAt,
-    }).from(organizationAuditLogs)
-      .where(eq(organizationAuditLogs.organizationId, organization.id))
-      .orderBy(desc(organizationAuditLogs.createdAt))
-      .limit(100);
-    return { events };
+    return this.database.withOrganizationScope(organization.id, async (tx) => {
+      const events = await tx.select({
+        id: organizationAuditLogs.id, actorUserId: organizationAuditLogs.actorUserId,
+        action: organizationAuditLogs.action, targetMembershipId: organizationAuditLogs.targetMembershipId,
+        details: organizationAuditLogs.details, createdAt: organizationAuditLogs.createdAt,
+      }).from(organizationAuditLogs)
+        .where(eq(organizationAuditLogs.organizationId, organization.id))
+        .orderBy(desc(organizationAuditLogs.createdAt))
+        .limit(100);
+      return { events };
+    });
   }
-
   @Post(":organizationId/transfer-ownership")
   @UseGuards(OrganizationAccessGuard)
   @RequireOrganizationAction("members.manage")
