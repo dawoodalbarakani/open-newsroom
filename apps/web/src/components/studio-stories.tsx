@@ -61,7 +61,7 @@ export function StudioStories({ initialCreateOpen = false }: { initialCreateOpen
     } finally {
       setLoading(false);
     }
-  }, [organizationId, status]);
+  }, [organizationId, status, uiLocale]);
 
   useEffect(() => { void loadArticles(); }, [loadArticles]);
 
@@ -115,7 +115,7 @@ export function StudioStories({ initialCreateOpen = false }: { initialCreateOpen
           <button className={status === "all" ? "selected" : ""} onClick={() => setStatus("all")}>{copy.all}</button>
           {articleStatuses.map((value) => <button key={value} className={status === value ? "selected" : ""} onClick={() => setStatus(value)}>{articleStatusLabel(value, uiLocale)}</button>)}
         </div>
-        <label className="stories-search"><Search size={15} /><Input aria-label={copy.search} value={search} onChange={(event) => setSearch(event.target.value)} placeholder={copy.search} /></label>
+        <label className="stories-search"><Search size={15} /><Input dir="auto" aria-label={copy.search} value={search} onChange={(event) => setSearch(event.target.value)} placeholder={copy.search} /></label>
       </div>
 
       <Card className="stories-list-card">
@@ -124,7 +124,7 @@ export function StudioStories({ initialCreateOpen = false }: { initialCreateOpen
           : error ? <div className="stories-state" role="alert"><strong>{copy.loadError}</strong><p>{error}</p><Button variant="outline" onClick={() => void loadArticles()}>{copy.tryAgain}</Button></div>
           : visibleArticles.length === 0 ? <div className="stories-state"><span className="stories-empty-icon"><FilePlus2 size={20} /></span><strong>{search ? copy.noMatch : copy.firstTitle}</strong><p>{search ? copy.trySearch : copy.firstHint}</p>{!search && <Button onClick={() => setCreating(true)}><FilePlus2 size={14} />{copy.firstAction}</Button>}</div>
           : <div className="stories-table-wrap"><table className="stories-table"><thead><tr><th>{copy.storyColumn}</th><th>{copy.status}</th><th>{copy.language}</th><th>{copy.lastUpdated}</th></tr></thead><tbody>
-            {visibleArticles.map((article) => <tr key={article.id}><td><strong><Link href={`/studio/stories/editor?articleId=${encodeURIComponent(article.id)}`}>{article.title}</Link></strong><small>{article.summary || `/${article.slug}`}</small></td><td><Badge variant={statusTone(article.status)}>{articleStatusLabel(article.status, uiLocale)}</Badge></td><td>{article.locale.toUpperCase()}</td><td>{new Intl.DateTimeFormat(article.locale === "ar" ? "ar" : "en", { dateStyle: "medium" }).format(new Date(article.updatedAt))}</td></tr>)}
+            {visibleArticles.map((article) => <tr key={article.id}><td><strong><Link href={`/studio/stories/editor?articleId=${encodeURIComponent(article.id)}`}>{article.title}</Link></strong><small>{article.summary || `/${article.slug}`}</small></td><td><Badge variant={statusTone(article.status)}>{articleStatusLabel(article.status, uiLocale)}</Badge></td><td>{article.locale.toUpperCase()}</td><td>{new Intl.DateTimeFormat(article.locale === "ar" ? "ar-YE" : "en", { dateStyle: "medium" }).format(new Date(article.updatedAt))}</td></tr>)}
           </tbody></table></div>}
       </Card>
       <p className="stories-footnote">{copy.showing}</p>
