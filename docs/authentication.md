@@ -6,10 +6,12 @@ The API issues one-hour JWT access sessions in an `on_access` cookie. The cookie
 
 - `POST /api/auth/register` — creates the first user and owner organization, then sets the session cookie.
 - `POST /api/auth/login` — validates credentials and sets the session cookie.
-- `GET /api/auth/session` — returns the current user and organization memberships.
+- `GET /api/auth/session` — returns the current user and active organization memberships.
 - `POST /api/auth/logout` — clears the browser cookie.
 
-Login, registration and logout require an `Origin` header exactly matching `WEB_ORIGIN`. Cookie-authenticated unsafe methods also enforce this origin check. CORS allows credentials only from the configured web origin.
+The Studio client checks the session before rendering its workspace, redirects expired or missing sessions to `/studio/login`, and provides an in-memory organization selector. API authorization remains authoritative; the client gate is not a security boundary.
+
+Login, registration and logout require an `Origin` header exactly matching `WEB_ORIGIN`. Cookie-authenticated unsafe methods also enforce this origin check, including requests carrying an unrelated Authorization header. CORS allows credentials only from the configured web origin.
 
 ## Deployment requirements
 
