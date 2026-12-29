@@ -3,6 +3,8 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { Globe2 } from "lucide-react";
+import { useLocale } from "@/components/locale-provider";
 import { apiRequest } from "@/lib/api";
 
 type Organization = { id: string; name: string; slug: string; role: string };
@@ -25,6 +27,7 @@ export function useStudioSession() {
 
 export function StudioAuthGate({ children }: { children: ReactNode }) {
   const router = useRouter();
+  const { locale, toggleLocale } = useLocale();
   const [session, setSession] = useState<StudioSession | null>(null);
   const [organizationId, setOrganizationId] = useState("");
   const [loading, setLoading] = useState(true);
@@ -77,12 +80,13 @@ export function StudioAuthGate({ children }: { children: ReactNode }) {
     <StudioSessionContext.Provider value={{ session, organizationId, setOrganizationId }}>
       <div className="studio-session-bar">
         <div><span className="studio-session-avatar">{session.user.displayName.slice(0, 1).toUpperCase()}</span><span><strong>{session.user.displayName}</strong><small>{session.user.email}</small></span></div>
-        <label>Newsroom
+        <label>{locale === "ar" ? "غرفة الأخبار" : "Newsroom"}
           <select aria-label="Active newsroom" value={organizationId} onChange={(event) => setOrganizationId(event.target.value)}>
             {session.organizations.map((organization) => <option key={organization.id} value={organization.id}>{organization.name} · {organization.role}</option>)}
           </select>
         </label>
-        <Button variant="ghost" size="sm" onClick={signOut}>Sign out</Button>
+        <Button variant="ghost" size="sm" onClick={toggleLocale}><Globe2 size={14} />{locale === "ar" ? "English" : "العربية"}</Button>
+        <Button variant="ghost" size="sm" onClick={signOut}>{locale === "ar" ? "تسجيل الخروج" : "Sign out"}</Button>
       </div>
       {children}
     </StudioSessionContext.Provider>
