@@ -8,7 +8,7 @@ import "@/app/studio/studio.css";
 import "./section.css";
 import "./stories.css";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { StudioSectionPlaceholder } from "@/components/studio-section-placeholder";
 
 const sections = {
   stories: { title: "Stories", description: "Create, review and publish newsroom content.", icon: FolderOpen, next: "The story list will appear here when the content API is connected." },
@@ -51,24 +51,8 @@ export default async function StudioSectionPage({ params }: { params: Promise<{ 
     </StudioAuthGate>;
   }
 
-  const item = sections[section as Section];
-  const Icon = item.icon;
   return (
     <StudioAuthGate>
-      <main className="studio-shell">
-        <aside className="studio-sidebar">
-          <Link className="studio-brand" href="/"><span className="studio-brand-mark">N</span><span>Open Newsroom<small>EDITORIAL STUDIO</small></span></Link>
-          <nav className="studio-nav primary-nav"><Link href="/studio">← Overview</Link></nav>
-        </aside>
-        <section className="studio-main">
-          <header className="studio-topbar"><div className="breadcrumbs"><Link href="/studio">My newsroom</Link><span>/</span><strong>{item.title}</strong></div><Badge variant="outline">Preview</Badge></header>
-          <div className="studio-content section-placeholder">
-            <Button asChild variant="ghost" size="sm"><Link href="/studio"><ArrowLeft size={15} />Back to overview</Link></Button>
-            <div className="section-placeholder-heading"><span className="section-placeholder-icon"><Icon size={23} /></span><p className="studio-kicker">EDITORIAL WORKSPACE</p><h1>{item.title}</h1><p>{item.description}</p></div>
-            <Card><CardContent className="section-placeholder-card"><Badge variant="secondary">Coming in the next phase</Badge><p>{item.next}</p><Button asChild variant="outline"><Link href="https://github.com/dawoodalbarakani/open-newsroom">Follow development <ArrowUpRight size={14} /></Link></Button></CardContent></Card>
-          </div>
-        </section>
-      </main>
+      <StudioSectionPlaceholder section={section as Exclude<Section, "stories">} />
     </StudioAuthGate>
   );
-}
