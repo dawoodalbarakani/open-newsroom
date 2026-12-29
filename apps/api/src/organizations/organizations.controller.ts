@@ -191,10 +191,17 @@ export class OrganizationsController {
     if (organization.role === "admin" && (target.role === "admin" || body.role === "admin")) {
       throw new BadRequestException("Only an owner can manage administrator memberships");
     }
-    const [updated] = await this.database.db.update(organizationMemberships)
-      .set({ ...(body.role ? { role: body.role as OrganizationRole } : {}), ...(body.status ? { status: body.status } : {}) })
-      .where(eq(organizationMemberships.id, membershipId))
-      .returning({ id: organizationMemberships.id, userId: organizationMemberships.userId, role: organizationMemberships.role, status: organizationMemberships.status });
-    return { membership: updated };
+    return this.database.db.transaction(async (tx) => {
+      const [updated] = await tx.update(organizationMemberships)
+        .set({ ...(body.role ? { role: body.role as OrganizationRole } : {}), ...(body.status ? { status: body.status } : {}) })
+        .where(eq(organizationMemberships.id, membershipId))
+        .returning({ id: organizationMemberships.id, userId: organizationMemberships.userId, role: organizationMemberships.role, status: organizationMemberships.status });
+      await tx.insert(organizationAuditLogs).values({
+        organizationId: organization.id, actorUserId: request.user!.id, action: "organization.member.updated",
+        targetMembershipId: membershipId,
+        details: { before: { role: target.role, status: target.status }, after: { role: updated.role, status: updated.status } },
+      });
+      return { membership: updated };
+    });
   }
 }
