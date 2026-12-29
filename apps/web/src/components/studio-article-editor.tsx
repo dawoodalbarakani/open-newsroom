@@ -197,6 +197,8 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
 }
 
 export function StudioArticleEditorRoute() {
+  const { locale } = useLocale();
+  const routeCopy = locale === "ar" ? { missing: "لم يتم اختيار قصة", missingHint: "افتح قصة من قائمة القصص لتحريرها.", back: "العودة إلى القصص", opening: "جارٍ فتح المحرر…" } : { missing: "No story selected", missingHint: "Open a story from the Stories list to edit it.", back: "Back to stories", opening: "Opening editor…" };
   const [articleId, setArticleId] = useState("");
   const [missingId, setMissingId] = useState(false);
 
