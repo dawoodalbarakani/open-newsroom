@@ -1,6 +1,5 @@
 import { BadRequestException, Body, ConflictException, Controller, Get, NotFoundException, Param, Patch, Post, Req, UseGuards } from "@nestjs/common";
 import { and, desc, eq } from "drizzle-orm";
-import { sql } from "drizzle-orm";
 import { DatabaseService } from "../db/database.module";
 import { organizationAuditLogs, organizationMemberships, organizations, users } from "../db/schema";
 import { AuthenticatedRequest, JwtAuthGuard } from "../auth/auth.guard";
