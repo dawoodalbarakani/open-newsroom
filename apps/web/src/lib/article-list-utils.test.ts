@@ -19,5 +19,7 @@ describe("articleStatusLabel", () => {
   it("provides a readable label for every workflow state", () => {
     expect(articleStatusLabel("in_review")).toBe("In review");
     expect(articleStatusLabel("published")).toBe("Published");
+    expect(articleStatusLabel("in_review", "ar")).toBe("قيد المراجعة");
+    expect(articleStatusLabel("published", "ar")).toBe("منشور");
   });
 });
