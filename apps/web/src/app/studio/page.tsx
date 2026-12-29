@@ -5,8 +5,8 @@ import { StudioNavigation } from "@/components/studio-navigation";
 import { StudioAuthGate } from "@/components/studio-auth-gate";
 import { useLocale } from "@/components/locale-provider";
 import {
-  ArrowUpRight, BookOpen, ChartNoAxesColumn, CircleHelp, FilePlus2,
-  Files, Image, LayoutDashboard, Plus, Settings2, Users,
+  ArrowUpRight, BookOpen, ChartNoAxesColumn, FilePlus2,
+  Files, Image, Plus, Settings2, Users,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,9 +15,6 @@ import "./studio.css";
 
 const copy = {
   en: {
-    nav: ["Overview", "Stories", "Media library", "Team"], manage: "MANAGE", workspaceLabel: "WORKSPACE",
-    settings: "Settings", help: "Help center", openSource: "OPEN SOURCE PLATFORM",
-    selfHost: "Self-host your newsroom and keep control of your stories.", explore: "Explore the project",
     workspace: "Workspace", overview: "Overview", publicSite: "View public site", newStory: "New story",
     kicker: "EDITORIAL WORKSPACE", title: "Your newsroom, in focus.",
     subtitle: "A clear view of your publishing workflow, content and team.", preview: "Workspace preview",
@@ -37,9 +34,6 @@ const copy = {
     previewTag: "Preview",
   },
   ar: {
-    nav: ["نظرة عامة", "القصص", "مكتبة الوسائط", "الفريق"], manage: "الإدارة", workspaceLabel: "مساحة العمل",
-    settings: "الإعدادات", help: "مركز المساعدة", openSource: "منصة مفتوحة المصدر",
-    selfHost: "استضف غرفة أخبارك بنفسك واحتفظ بالتحكم في قصصك.", explore: "استكشف المشروع",
     overview: "نظرة عامة", publicSite: "عرض الموقع العام", newStory: "قصة جديدة",
     kicker: "مساحة العمل التحريرية", title: "غرفة أخبارك، بصورة أوضح.",
     subtitle: "نظرة واضحة على سير النشر والمحتوى والفريق.", preview: "معاينة مساحة العمل",
@@ -63,12 +57,6 @@ const copy = {
 function StudioOverview() {
   const { locale, direction } = useLocale();
   const t = copy[locale];
-  const navigation = [
-    { label: t.nav[0], href: "/studio", icon: LayoutDashboard, active: true },
-    { label: t.nav[1], href: "/studio/stories", icon: BookOpen },
-    { label: t.nav[2], href: "/studio/media", icon: Image },
-    { label: t.nav[3], href: "/studio/team", icon: Users },
-  ];
   const capabilities = [
     { label: t.publishing, detail: t.draftReviewPublish, icon: BookOpen, status: t.apiReady, tone: "success" as const },
     { label: t.media, detail: t.imagesAssets, icon: Image, status: t.inProgress, tone: "warning" as const },
