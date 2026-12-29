@@ -2,7 +2,7 @@
 
 The project is delivered sequentially. A phase is complete only when implementation, automated checks, documentation, and review evidence exist.
 
-- [x] Phase 0 — Public repository, AGPL-3.0 license, workspace foundation, initial public landing page, API health endpoint, database schema seed, and CI workflow.
+- [x] Phase 0 — Public repository, AGPL-3.0 license, workspace foundation, initial public landing page, API health endpoint, PostgreSQL/Drizzle schema seed, CI typecheck/tests, and GitHub Pages static build/deployment workflow. The first verified typecheck and test run passed; the initial Pages build artifact was generated successfully.
 - [ ] Phase 1 — Development ergonomics, shared content contracts, database migrations, and integration-test harness.
 - [ ] Phase 2 — Organizations, authentication, membership, and tenant isolation.
 - [ ] Phase 3 — Article model, revisions, block editor, media library, and taxonomy.
@@ -15,6 +15,7 @@ The project is delivered sequentially. A phase is complete only when implementat
 ## Release gates
 
 - Typecheck and tests pass in CI.
+- Workspace builds pass in CI.
 - Database migrations are reproducible from an empty PostgreSQL database.
 - Tenant isolation and authorization tests pass.
 - Public pages meet responsive and accessibility acceptance checks.
