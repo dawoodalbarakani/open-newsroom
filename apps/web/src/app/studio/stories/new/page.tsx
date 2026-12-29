@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StudioAuthGate } from "@/components/studio-auth-gate";
 import { ArrowLeft, FilePlus2, Save } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import "../../studio.css";
