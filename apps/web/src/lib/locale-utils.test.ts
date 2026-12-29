@@ -5,6 +5,8 @@ describe("normalizeLocale", () => {
   it("accepts supported English and Arabic locale values", () => {
     expect(normalizeLocale("ar")).toBe("ar");
     expect(normalizeLocale("en")).toBe("en");
+    expect(normalizeLocale("ar-YE")).toBe("ar");
+    expect(normalizeLocale("AR")).toBe("ar");
   });
 
   it("falls back to English for unsupported or missing values", () => {
