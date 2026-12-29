@@ -57,7 +57,7 @@ export function StudioStories({ initialCreateOpen = false }: { initialCreateOpen
       const result = await apiRequest<ArticleListResponse>(`/organizations/${encodeURIComponent(organizationId)}/articles${query}`);
       setArticles(result.articles);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Unable to load stories");
+      setError(cause instanceof Error ? cause.message : copy.loadError);
     } finally {
       setLoading(false);
     }
@@ -95,10 +95,10 @@ export function StudioStories({ initialCreateOpen = false }: { initialCreateOpen
   }
 
   return (
-    <div className="studio-content stories-page">
+    <div className="studio-content stories-page" dir={ar ? "rtl" : "ltr"} lang={uiLocale}>
       <div className="page-heading stories-heading">
-        <div><p className="studio-kicker">EDITORIAL WORKSPACE</p><h1>Stories</h1><p>Manage drafts, reviews and published newsroom content.</p></div>
-        <Button onClick={() => { setCreating((value) => !value); setCreateError(""); }}><FilePlus2 size={15} />New story</Button>
+        <div><p className="studio-kicker">{copy.kicker}</p><h1>{copy.title}</h1><p>{copy.description}</p></div>
+        <Button onClick={() => { setCreating((value) => !value); setCreateError(""); }}><FilePlus2 size={15} />{copy.newStory}</Button>
       </div>
 
       {creating && <Card className="story-create-card"><CardContent>
