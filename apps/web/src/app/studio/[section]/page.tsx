@@ -3,7 +3,7 @@ import { StudioNavigation } from "@/components/studio-navigation";
 import { StudioAuthGate } from "@/components/studio-auth-gate";
 import { StudioStories } from "@/components/studio-stories";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, FolderOpen, Image, Settings2, Users } from "lucide-react";
+import { ArrowUpRight, FolderOpen, Image, Settings2, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import "@/app/studio/studio.css";
 import "./section.css";
