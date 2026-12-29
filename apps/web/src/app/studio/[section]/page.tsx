@@ -1,15 +1,12 @@
-import Link from "next/link";
 import { StudioNavigation } from "@/components/studio-navigation";
 import { StudioTopbar } from "@/components/studio-topbar";
 import { StudioAuthGate } from "@/components/studio-auth-gate";
 import { StudioStories } from "@/components/studio-stories";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, FolderOpen, Image, Settings2, Users } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { FolderOpen, Image, Settings2, Users } from "lucide-react";
 import "@/app/studio/studio.css";
 import "./section.css";
 import "./stories.css";
-import { Button } from "@/components/ui/button";
 import { StudioSectionPlaceholder } from "@/components/studio-section-placeholder";
 
 const sections = {
