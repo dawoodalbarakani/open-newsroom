@@ -1,8 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
-import Link from "next/link";
-import { ArrowUpRight, FilePlus2, RefreshCw, Search } from "lucide-react";
+import { FilePlus2, RefreshCw, Search } from "lucide-react";
 import { useStudioSession } from "@/components/studio-auth-gate";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -113,8 +112,8 @@ export function StudioStories() {
         {loading ? <div className="stories-state" aria-live="polite">Loading stories…</div>
           : error ? <div className="stories-state" role="alert"><strong>Couldn’t load stories</strong><p>{error}</p><Button variant="outline" onClick={() => void loadArticles()}>Try again</Button></div>
           : visibleArticles.length === 0 ? <div className="stories-state"><span className="stories-empty-icon"><FilePlus2 size={20} /></span><strong>{search ? "No matching stories" : "Your newsroom is ready for its first story"}</strong><p>{search ? "Try another search term or clear your search." : "Create a draft to begin your editorial workflow."}</p>{!search && <Button onClick={() => setCreating(true)}><FilePlus2 size={14} />Create your first story</Button>}</div>
-          : <div className="stories-table-wrap"><table className="stories-table"><thead><tr><th>Story</th><th>Status</th><th>Language</th><th>Last updated</th><th><span className="sr-only">Open</span></th></tr></thead><tbody>
-            {visibleArticles.map((article) => <tr key={article.id}><td><strong>{article.title}</strong><small>{article.summary || `/${article.slug}`}</small></td><td><Badge variant={statusTone(article.status)}>{articleStatusLabel(article.status)}</Badge></td><td>{article.locale.toUpperCase()}</td><td>{new Intl.DateTimeFormat(article.locale === "ar" ? "ar" : "en", { dateStyle: "medium" }).format(new Date(article.updatedAt))}</td><td><Link aria-label={`Open ${article.title}`} href={`/studio/stories?article=${encodeURIComponent(article.id)}`}><ArrowUpRight size={15} /></Link></td></tr>)}
+          : <div className="stories-table-wrap"><table className="stories-table"><thead><tr><th>Story</th><th>Status</th><th>Language</th><th>Last updated</th></tr></thead><tbody>
+            {visibleArticles.map((article) => <tr key={article.id}><td><strong>{article.title}</strong><small>{article.summary || `/${article.slug}`}</small></td><td><Badge variant={statusTone(article.status)}>{articleStatusLabel(article.status)}</Badge></td><td>{article.locale.toUpperCase()}</td><td>{new Intl.DateTimeFormat(article.locale === "ar" ? "ar" : "en", { dateStyle: "medium" }).format(new Date(article.updatedAt))}</td></tr>)}
           </tbody></table></div>}
       </Card>
       <p className="stories-footnote">Showing the latest articles for the active newsroom. Editorial editing and review actions will be connected in the next phase.</p>
