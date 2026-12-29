@@ -79,7 +79,7 @@ export function StudioStories() {
       });
       setTitle("");
       setCreating(false);
-      router.push(`/studio/stories/${encodeURIComponent(result.article.id)}`);
+      router.push(`/studio/stories/editor?articleId=${encodeURIComponent(result.article.id)}`);
     } catch (cause) {
       setCreateError(cause instanceof Error ? cause.message : "Unable to create this story");
       setCreating(false);
@@ -116,7 +116,7 @@ export function StudioStories() {
           : error ? <div className="stories-state" role="alert"><strong>Couldn’t load stories</strong><p>{error}</p><Button variant="outline" onClick={() => void loadArticles()}>Try again</Button></div>
           : visibleArticles.length === 0 ? <div className="stories-state"><span className="stories-empty-icon"><FilePlus2 size={20} /></span><strong>{search ? "No matching stories" : "Your newsroom is ready for its first story"}</strong><p>{search ? "Try another search term or clear your search." : "Create a draft to begin your editorial workflow."}</p>{!search && <Button onClick={() => setCreating(true)}><FilePlus2 size={14} />Create your first story</Button>}</div>
           : <div className="stories-table-wrap"><table className="stories-table"><thead><tr><th>Story</th><th>Status</th><th>Language</th><th>Last updated</th></tr></thead><tbody>
-            {visibleArticles.map((article) => <tr key={article.id}><td><strong><Link href={`/studio/stories/${encodeURIComponent(article.id)}`}>{article.title}</Link></strong><small>{article.summary || `/${article.slug}`}</small></td><td><Badge variant={statusTone(article.status)}>{articleStatusLabel(article.status)}</Badge></td><td>{article.locale.toUpperCase()}</td><td>{new Intl.DateTimeFormat(article.locale === "ar" ? "ar" : "en", { dateStyle: "medium" }).format(new Date(article.updatedAt))}</td></tr>)}
+            {visibleArticles.map((article) => <tr key={article.id}><td><strong><Link href={`/studio/stories/editor?articleId=${encodeURIComponent(article.id)}`}>{article.title}</Link></strong><small>{article.summary || `/${article.slug}`}</small></td><td><Badge variant={statusTone(article.status)}>{articleStatusLabel(article.status)}</Badge></td><td>{article.locale.toUpperCase()}</td><td>{new Intl.DateTimeFormat(article.locale === "ar" ? "ar" : "en", { dateStyle: "medium" }).format(new Date(article.updatedAt))}</td></tr>)}
           </tbody></table></div>}
       </Card>
       <p className="stories-footnote">Showing the latest articles for the active newsroom. Open any story to edit its draft and inspect revision history.</p>
