@@ -208,7 +208,7 @@ export function StudioArticleEditorRoute() {
     else setMissingId(true);
   }, []);
 
-  if (missingId) return <div className="studio-content article-editor-state" role="alert"><strong>{routeCopy.missing}</strong><p>{routeCopy.missingHint}</p><Button asChild variant="outline"><Link href="/studio/stories">Back to stories</Link></Button></div>;
-  if (!articleId) return <div className="studio-content article-editor-state" aria-live="polite">{routeCopy.opening}</div>;
+  if (missingId) return <div className="studio-content article-editor-state" role="alert" dir={locale === "ar" ? "rtl" : "ltr"}><strong>{routeCopy.missing}</strong><p>{routeCopy.missingHint}</p><Button asChild variant="outline"><Link href="/studio/stories">{routeCopy.back}</Link></Button></div>;
+  if (!articleId) return <div className="studio-content article-editor-state" aria-live="polite" dir={locale === "ar" ? "rtl" : "ltr"}>{routeCopy.opening}</div>;
   return <StudioArticleEditor articleId={articleId} />;
 }
