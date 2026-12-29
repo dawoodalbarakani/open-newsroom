@@ -34,7 +34,7 @@ const copy = {
     previewTag: "Preview",
   },
   ar: {
-    overview: "نظرة عامة", publicSite: "عرض الموقع العام", newStory: "قصة جديدة",
+    workspace: "مساحة العمل", overview: "نظرة عامة", publicSite: "عرض الموقع العام", newStory: "قصة جديدة",
     kicker: "مساحة العمل التحريرية", title: "غرفة أخبارك، بصورة أوضح.",
     subtitle: "نظرة واضحة على سير النشر والمحتوى والفريق.", preview: "معاينة مساحة العمل",
     noticeTitle: "نعمل على تجهيز مساحة العمل التحريرية",
