@@ -118,7 +118,7 @@ export class OrganizationsController {
   @UseGuards(OrganizationAccessGuard)
   @RequireOrganizationAction("audit.read")
   async listAuditLogs(@CurrentOrganization() organization: { id: string }) {
-    const events = await this.database.db.select({
+    return this.database.withOrganizationScope(organization.id, async (tx) => {\n      const events = await tx.select({
       id: organizationAuditLogs.id, actorUserId: organizationAuditLogs.actorUserId,
       action: organizationAuditLogs.action, targetMembershipId: organizationAuditLogs.targetMembershipId,
       details: organizationAuditLogs.details, createdAt: organizationAuditLogs.createdAt,
