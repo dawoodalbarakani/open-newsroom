@@ -38,4 +38,4 @@ Invalid transitions are rejected. Every successful create, edit, and workflow tr
 
 ## Frontend integration boundary
 
-The Studio editor is still a preview and does not claim to save content until the frontend authentication/session flow is connected. Do not store bearer tokens in localStorage. The next integration step must choose a secure session strategy compatible with the selected hosting mode, then bind list/create/edit/review actions to these endpoints.
+The Studio Stories screen now uses the authenticated organization session to load the latest articles, filter by workflow status, search the loaded list, and create draft articles through the API. It includes loading, retryable error, and empty states. Article editing, detail/revision views, and review/publish actions are still pending. Do not store bearer tokens in localStorage.
