@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { apiRequest } from "@/lib/api";
-import { articleStatusLabel, type ArticleStatus } from "@/lib/article-list-utils";
+import { type ArticleStatus } from "@/lib/article-list-utils";
 import { articleUpdatePayload, isArticleDirty, type ArticleEditorValues } from "@/lib/article-editor-utils";
 
 type Article = ArticleEditorValues & {
@@ -39,7 +39,7 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
   const copy = ar ? {
     back: "العودة إلى القصص", kicker: "مساحة التحرير", updated: "آخر تحديث", refresh: "تحديث", content: "محتوى القصة", headline: "العنوان الرئيسي", slug: "معرّف الرابط", summary: "الملخص", body: "نص المقال", placeholder: "اكتب قصتك…", unsaved: "تغييرات غير محفوظة", saved: "كل التغييرات محفوظة", save: "حفظ المسودة", saving: "جارٍ الحفظ…", settings: "إعدادات القصة", language: "اللغة", revisionNote: "تُحفظ التغييرات كإصدار جديد غير قابل للتعديل.", history: "سجل الإصدارات", noRevisions: "لا توجد إصدارات مسجلة.", loading: "جارٍ تحميل المقال…", openError: "تعذّر فتح هذا المقال", tryAgain: "إعادة المحاولة", locked: "هذه القصة {status}. التعديل متاح للمسودات فقط.", savedNotice: "تم حفظ المسودة وتسجيل إصدار جديد.", saveError: "تعذّر حفظ هذه المسودة", missing: "لم يتم اختيار قصة", missingHint: "افتح قصة من قائمة القصص لتحريرها.", editorOpening: "جارٍ فتح المحرر…", version: "الإصدار", state: { draft: "مسودة", in_review: "قيد المراجعة", approved: "معتمد", scheduled: "مجدول", published: "منشور", archived: "مؤرشف" }
   } : {
-    back: "Back to stories", kicker: "EDITORIAL WORKSPACE", updated: "Updated", refresh: "Refresh", content: "Story content", headline: "Headline", slug: "URL slug", summary: "Summary", body: "Article body", placeholder: "Write your story…", unsaved: "Unsaved changes", saved: "All changes saved", save: "Save draft", saving: "Saving…", settings: "Story settings", language: "Language", revisionNote: "Changes are saved as a new immutable revision.", history: "Revision history", noRevisions: "{copy.noRevisions}", loading: "Loading article…", openError: "Unable to open this article", tryAgain: "Try again", locked: "This story is {status}. Editing is currently available for drafts only.", savedNotice: "Draft saved. A new revision was recorded.", saveError: "Unable to save this draft", missing: "No story selected", missingHint: "Open a story from the Stories list to edit it.", editorOpening: "Opening editor…", version: "Version", state: { draft: "Draft", in_review: "In review", approved: "Approved", scheduled: "Scheduled", published: "Published", archived: "Archived" }
+    back: "Back to stories", kicker: "EDITORIAL WORKSPACE", updated: "Updated", refresh: "Refresh", content: "Story content", headline: "Headline", slug: "URL slug", summary: "Summary", body: "Article body", placeholder: "Write your story…", unsaved: "Unsaved changes", saved: "All changes saved", save: "Save draft", saving: "Saving…", settings: "Story settings", language: "Language", revisionNote: "Changes are saved as a new immutable revision.", history: "Revision history", noRevisions: "No revisions recorded.", loading: "Loading article…", openError: "Unable to open this article", tryAgain: "Try again", locked: "This story is {status}. Editing is currently available for drafts only.", savedNotice: "Draft saved. A new revision was recorded.", saveError: "Unable to save this draft", missing: "No story selected", missingHint: "Open a story from the Stories list to edit it.", editorOpening: "Opening editor…", version: "Version", state: { draft: "Draft", in_review: "In review", approved: "Approved", scheduled: "Scheduled", published: "Published", archived: "Archived" }
   };
   const formatStatus = (status: ArticleStatus) => copy.state[status];
   const formatDate = (value: string) => new Intl.DateTimeFormat(uiLocale === "ar" ? "ar-YE" : "en", { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
@@ -77,11 +77,11 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
       setSavedValues(nextValues);
       setRevisions(history.revisions);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : copy.openError);
+      setError(cause instanceof Error ? cause.message : (uiLocale === "ar" ? "تعذّر فتح هذا المقال" : "Unable to open this article"));
     } finally {
       setLoading(false);
     }
-  }, [organizationId, basePath]);
+  }, [organizationId, basePath, uiLocale]);
 
   useEffect(() => { void load(); }, [load]);
 
@@ -126,7 +126,7 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
       setRevisions(history.revisions);
       setNotice(copy.savedNotice);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : copy.saveError);
+      setError(cause instanceof Error ? cause.message : (uiLocale === "ar" ? "تعذّر حفظ هذه المسودة" : "Unable to save this draft"));
     } finally {
       setSaving(false);
     }
@@ -185,7 +185,7 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
           <Card>
             <CardHeader><CardTitle><span className="article-history-title"><Clock3 size={15} />{copy.history}</span></CardTitle></CardHeader>
             <CardContent>
-              {revisions.length === 0 ? <p className="article-history-empty">No revisions recorded.</p> : <ol className="article-history-list">
+              {revisions.length === 0 ? <p className="article-history-empty">{copy.noRevisions}</p> : <ol className="article-history-list">
                 {revisions.map((revision) => <li key={revision.id}><strong>{copy.version} {revision.version}</strong><Badge variant="secondary">{formatStatus(revision.status)}</Badge><span>{revision.title}</span><small>{formatDate(revision.createdAt)}</small></li>)}
               </ol>}
             </CardContent>
@@ -206,7 +206,7 @@ export function StudioArticleEditorRoute() {
     else setMissingId(true);
   }, []);
 
-  if (missingId) return <div className="studio-content article-editor-state" role="alert"><strong>{copy.missing}</strong><p>{copy.missingHint}</p><Button asChild variant="outline"><Link href="/studio/stories">Back to stories</Link></Button></div>;
-  if (!articleId) return <div className="studio-content article-editor-state" aria-live="polite">{copy.editorOpening}</div>;
+  if (missingId) return <div className="studio-content article-editor-state" role="alert"><strong>{routeCopy.missing}</strong><p>{routeCopy.missingHint}</p><Button asChild variant="outline"><Link href="/studio/stories">Back to stories</Link></Button></div>;
+  if (!articleId) return <div className="studio-content article-editor-state" aria-live="polite">{routeCopy.opening}</div>;
   return <StudioArticleEditor articleId={articleId} />;
 }
