@@ -27,7 +27,7 @@ type ArticleListResponse = { articles: Article[] };
 const statusTone = (status: ArticleStatus) => status === "published" ? "success" as const
   : status === "in_review" || status === "scheduled" ? "warning" as const : "secondary" as const;
 
-export function StudioStories() {
+export function StudioStories({ initialCreateOpen = false }: { initialCreateOpen?: boolean }) {
   const { organizationId } = useStudioSession();
   const router = useRouter();
   const [articles, setArticles] = useState<Article[]>([]);
@@ -35,7 +35,7 @@ export function StudioStories() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [creating, setCreating] = useState(false);
+  const [creating, setCreating] = useState(initialCreateOpen);
   const [title, setTitle] = useState("");
   const [locale, setLocale] = useState<"en" | "ar">("en");
   const [createError, setCreateError] = useState("");
