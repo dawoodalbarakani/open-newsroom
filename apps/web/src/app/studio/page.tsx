@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { StudioNavigation } from "@/components/studio-navigation";
 import { StudioAuthGate } from "@/components/studio-auth-gate";
 import { useLocale } from "@/components/locale-provider";
 import {
@@ -75,15 +76,7 @@ function StudioOverview() {
   ];
   return (
     <main className="studio-shell" dir={direction}>
-      <aside className="studio-sidebar" aria-label={t.nav[0]}>
-        <Link className="studio-brand" href="/"><span className="studio-brand-mark">N</span><span>Open Newsroom<small>EDITORIAL STUDIO</small></span></Link>
-        <div className="workspace-switcher"><span className="workspace-avatar">N</span><span><strong>{t.workspace}</strong><small>Workspace</small></span><ArrowUpRight size={14} aria-hidden="true" /></div>
-        <p className="sidebar-label">{t.workspaceLabel}</p>
-        <nav className="studio-nav primary-nav">{navigation.map(({ label, href, icon: Icon, active }) => <Link key={href} href={href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}><Icon size={17} strokeWidth={1.8} />{label}</Link>)}</nav>
-        <p className="sidebar-label tools-label">{t.manage}</p>
-        <nav className="studio-nav"><Link href="/studio/settings"><Settings2 size={17} />{t.settings}</Link><Link href="/studio/help"><CircleHelp size={17} />{t.help}</Link></nav>
-        <div className="sidebar-bottom"><div className="plan-card"><span className="plan-dot" />{t.openSource}<p>{t.selfHost}</p><a href="https://github.com/dawoodalbarakani/open-newsroom">{t.explore} <ArrowUpRight size={13} /></a></div></div>
-      </aside>
+      <StudioNavigation activeSection="overview" />
       <section className="studio-main">
         <header className="studio-topbar"><div className="breadcrumbs"><span>{t.workspace}</span><span>/</span><strong>{t.overview}</strong></div><div className="topbar-actions"><Button asChild variant="ghost" size="sm"><Link href="/">{t.publicSite} <ArrowUpRight size={14} /></Link></Button><Button asChild size="sm"><Link href="/studio/stories/new"><Plus size={15} />{t.newStory}</Link></Button></div></header>
         <div className="studio-content">
