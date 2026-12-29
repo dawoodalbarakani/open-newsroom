@@ -141,7 +141,7 @@ export class OrganizationsController {
     if (!body.targetMembershipId) throw new BadRequestException("targetMembershipId is required");
     const targetMembershipId = body.targetMembershipId;
     if (organization.role !== "owner") throw new BadRequestException("Only the current owner can transfer ownership");
-    return this.database.db.transaction(async (tx) => {
+    return this.database.withOrganizationScope(organization.id, async (tx) => {
       await tx.select({ id: organizations.id }).from(organizations)
         .where(eq(organizations.id, organization.id)).for("update");
       const [currentOwner] = await tx.select().from(organizationMemberships).where(and(
@@ -192,7 +192,7 @@ export class OrganizationsController {
     if (organization.role === "admin" && (target.role === "admin" || body.role === "admin")) {
       throw new BadRequestException("Only an owner can manage administrator memberships");
     }
-    return this.database.db.transaction(async (tx) => {
+    return this.database.withOrganizationScope(organization.id, async (tx) => {
       const [updated] = await tx.update(organizationMemberships)
         .set({ ...(body.role ? { role: body.role as OrganizationRole } : {}), ...(body.status ? { status: body.status } : {}) })
         .where(eq(organizationMemberships.id, membershipId))
