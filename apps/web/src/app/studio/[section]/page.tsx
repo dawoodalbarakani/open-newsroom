@@ -56,3 +56,4 @@ export default async function StudioSectionPage({ params }: { params: Promise<{ 
       <StudioSectionPlaceholder section={section as Exclude<Section, "stories">} />
     </StudioAuthGate>
   );
+}
