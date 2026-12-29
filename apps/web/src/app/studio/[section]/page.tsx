@@ -17,6 +17,10 @@ const sections = {
 
 type Section = keyof typeof sections;
 
+export function generateStaticParams() {
+  return Object.keys(sections).map((section) => ({ section }));
+}
+
 export default async function StudioSectionPage({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
   if (!(section in sections)) notFound();
