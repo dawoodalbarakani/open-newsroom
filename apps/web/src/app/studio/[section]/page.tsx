@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, FolderOpen, Image, Settings2, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import "./section.css";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
