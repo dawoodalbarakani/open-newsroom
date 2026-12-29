@@ -3,7 +3,7 @@ import { StudioNavigation } from "@/components/studio-navigation";
 import { StudioAuthGate } from "@/components/studio-auth-gate";
 import { StudioArticleEditorRoute } from "@/components/studio-article-editor";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, FolderOpen } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import "@/app/studio/studio.css";
 import "./editor.css";
 
