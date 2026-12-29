@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { StudioNavigation } from "@/components/studio-navigation";
+import { StudioTopbar } from "@/components/studio-topbar";
 import { StudioAuthGate } from "@/components/studio-auth-gate";
 import { StudioArticleEditorRoute } from "@/components/studio-article-editor";
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,7 @@ export default function StoryEditorPage() {
       <main className="studio-shell">
         <StudioNavigation activeSection="stories" />
         <section className="studio-main">
-          <header className="studio-topbar"><div className="breadcrumbs"><Link href="/studio">Workspace</Link><span>/</span><Link href="/studio/stories">Stories</Link><span>/</span><strong>Editor</strong></div><Button asChild variant="ghost" size="sm"><Link href="/">View public site <ArrowUpRight size={14} /></Link></Button></header>
+          <StudioTopbar page="editor" />
           <StudioArticleEditorRoute />
         </section>
       </main>
