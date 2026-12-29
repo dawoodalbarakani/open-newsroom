@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowLeft, FilePlus2, Save } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import "../../studio.css";
+import "./editor.css";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
