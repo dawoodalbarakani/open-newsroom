@@ -1,7 +1,7 @@
 import { ConflictException, Injectable, UnauthorizedException } from "@nestjs/common";
 import { SignJWT } from "jose";
 import { compare, hash } from "bcryptjs";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { DatabaseService } from "../db/database.module";
 import { organizationMemberships, organizations, users } from "../db/schema";
 
@@ -71,7 +71,7 @@ export class AuthService {
       id: organizations.id, name: organizations.name, slug: organizations.slug, role: organizationMemberships.role,
     }).from(organizationMemberships)
       .innerJoin(organizations, eq(organizations.id, organizationMemberships.organizationId))
-      .where(eq(organizationMemberships.userId, userId));
+      .where(and(eq(organizationMemberships.userId, userId), eq(organizationMemberships.status, "active")));
     return { user, organizations: memberships };
   }
 }
