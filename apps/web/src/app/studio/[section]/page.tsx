@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { StudioNavigation } from "@/components/studio-navigation";
+import { StudioTopbar } from "@/components/studio-topbar";
 import { StudioAuthGate } from "@/components/studio-auth-gate";
 import { StudioStories } from "@/components/studio-stories";
 import { notFound } from "next/navigation";
@@ -33,7 +34,7 @@ export default async function StudioSectionPage({ params }: { params: Promise<{ 
       <main className="studio-shell">
         <StudioNavigation activeSection="stories" />
         <section className="studio-main">
-          <header className="studio-topbar"><div className="breadcrumbs"><Link href="/studio">Workspace</Link><span>/</span><strong>Stories</strong></div><Button asChild variant="ghost" size="sm"><Link href="/">View public site <ArrowUpRight size={14} /></Link></Button></header>
+          <StudioTopbar page="stories" />
           <StudioStories />
         </section>
       </main>
