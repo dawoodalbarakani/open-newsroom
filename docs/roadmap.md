@@ -4,7 +4,7 @@ The project is delivered sequentially. A phase is complete only when implementat
 
 - [x] Phase 0 — Public repository, AGPL-3.0 license, workspace foundation, initial public landing page, API health endpoint, PostgreSQL/Drizzle schema seed, CI typecheck/tests, and GitHub Pages static build/deployment workflow.
 - [x] Phase 1 — Shared content contracts, Arabic/English slug validation, initial PostgreSQL migration, and PostgreSQL integration-test harness.
-- [ ] Phase 2 — Identity, organizations, multi-organization membership, role policy, tenant isolation, authentication, and organization lifecycle APIs. (Initial implementation exists; invitation lifecycle, hardened sessions, and complete audit coverage remain.)
+- [ ] Phase 2 — Identity, organizations, multi-organization membership, role policy, tenant isolation, authentication, and organization lifecycle APIs. (HttpOnly browser sessions, Origin validation, session introspection, active organization listing and Studio client gate are implemented; refresh rotation, revocation, invitation lifecycle, account recovery, rate limiting and complete audit coverage remain.)
 - [ ] Phase 3 — Article model, revisions, block editor, media library, and taxonomy. (Article CRUD, revision snapshots, status transitions, and tenant RLS foundations are implemented; block editor, media and taxonomy remain.)
 - [ ] Phase 4 — Editorial workflow, approvals, scheduling, publishing, and archive. (Review, approval, publish and archive endpoints implemented; scheduling and publication automation remain.)
 - [ ] Phase 5 — Public newsroom pages, search, localization, SEO, and responsive accessibility.
