@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { StudioNavigation } from "@/components/studio-navigation";
 import { useLocale } from "@/components/locale-provider";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -32,10 +33,7 @@ export function StudioSectionPlaceholder({ section }: { section: "media" | "team
   const [title, description, next] = t[section];
   return (
     <main className="studio-shell" dir={direction}>
-      <aside className="studio-sidebar">
-        <Link className="studio-brand" href="/"><span className="studio-brand-mark">N</span><span>Open Newsroom<small>EDITORIAL STUDIO</small></span></Link>
-        <nav className="studio-nav primary-nav"><Link href="/studio"><ArrowLeft size={16} />{t.overview}</Link></nav>
-      </aside>
+      <StudioNavigation activeSection={section as "media" | "team" | "settings" | "help"} />
       <section className="studio-main">
         <header className="studio-topbar"><div className="breadcrumbs"><Link href="/studio">{t.workspace}</Link><span>/</span><strong>{title}</strong></div><Badge variant="outline">{t.preview}</Badge></header>
         <div className="studio-content section-placeholder">
