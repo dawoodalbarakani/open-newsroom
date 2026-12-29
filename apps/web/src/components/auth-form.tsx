@@ -7,13 +7,14 @@ import { ArrowLeft, ArrowRight, Globe2, LockKeyhole, Mail, Newspaper } from "luc
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { apiRequest } from "@/lib/api";
+import { useLocale } from "@/components/locale-provider";
 
 type Mode = "login" | "register";
 
 export function AuthForm() {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("login");
-  const [locale, setLocale] = useState<"en" | "ar">("en");
+  const { locale, toggleLocale } = useLocale();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [email, setEmail] = useState("");
@@ -74,7 +75,7 @@ export function AuthForm() {
       <div className="auth-topbar">
         <Link className="auth-brand" href="/"><span className="auth-brand-mark">N</span>Open Newsroom</Link>
         <div className="auth-top-actions">
-          <Button variant="ghost" size="sm" onClick={() => setLocale(isArabic ? "en" : "ar")}><Globe2 size={15} />{copy.toggle}</Button>
+          <Button variant="ghost" size="sm" onClick={toggleLocale}><Globe2 size={15} />{copy.toggle}</Button>
           <Link href="/" className="auth-back"><ArrowLeft size={14} />{copy.back}</Link>
         </div>
       </div>
