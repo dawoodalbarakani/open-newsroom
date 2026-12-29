@@ -38,4 +38,4 @@ Invalid transitions are rejected. Every successful create, edit, and workflow tr
 
 ## Frontend integration boundary
 
-The Studio Stories screen now uses the authenticated organization session to load the latest articles, filter by workflow status, search the loaded list, and create draft articles through the API. It includes loading, retryable error, and empty states. Article editing, detail/revision views, and review/publish actions are still pending. Do not store bearer tokens in localStorage.
+The Studio Stories screen uses the authenticated organization session to load, filter, search, and create articles. Creating a draft opens its organization-scoped editor. The editor reads article details and immutable revision history, updates draft fields through PATCH, and refreshes the revision list after a successful save. Only draft articles are editable in this UI; review, approval and publish controls remain a subsequent workflow phase. Do not store bearer tokens in localStorage.
