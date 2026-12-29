@@ -28,7 +28,27 @@ export default async function StudioSectionPage({ params }: { params: Promise<{ 
   const { section } = await params;
   if (!(section in sections)) notFound();
   if (section === "stories") {
-    return <StudioAuthGate><main className="studio-shell"><section className="studio-main"><StudioStories /></section></main></StudioAuthGate>;
+    return <StudioAuthGate>
+      <main className="studio-shell">
+        <aside className="studio-sidebar" aria-label="Studio navigation">
+          <Link className="studio-brand" href="/"><span className="studio-brand-mark">N</span><span>Open Newsroom<small>EDITORIAL STUDIO</small></span></Link>
+          <div className="workspace-switcher"><span className="workspace-avatar">N</span><span><strong>Your newsroom</strong><small>Workspace</small></span></div>
+          <p className="sidebar-label">WORKSPACE</p>
+          <nav className="studio-nav primary-nav">
+            <Link href="/studio"><FolderOpen size={17} />Overview</Link>
+            <Link href="/studio/stories" className="active" aria-current="page"><FolderOpen size={17} />Stories</Link>
+            <Link href="/studio/media"><Image size={17} />Media library</Link>
+            <Link href="/studio/team"><Users size={17} />Team</Link>
+          </nav>
+          <p className="sidebar-label tools-label">MANAGE</p>
+          <nav className="studio-nav"><Link href="/studio/settings"><Settings2 size={17} />Settings</Link></nav>
+        </aside>
+        <section className="studio-main">
+          <header className="studio-topbar"><div className="breadcrumbs"><Link href="/studio">Workspace</Link><span>/</span><strong>Stories</strong></div><Button asChild variant="ghost" size="sm"><Link href="/">View public site <ArrowUpRight size={14} /></Link></Button></header>
+          <StudioStories />
+        </section>
+      </main>
+    </StudioAuthGate>;
   }
 
   const item = sections[section as Section];
