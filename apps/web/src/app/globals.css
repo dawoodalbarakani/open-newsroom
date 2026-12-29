@@ -24,8 +24,8 @@
   --paper: #f3f5f2;
   --ink: #17211e;
   --line: #e0e6e2;
-  --success: #2f7954;
-  --warning: #a96b24;
+  --success: #2f7954;\n  --success-bg: #e9f4ec;
+  --warning: #a96b24;\n  --warning-bg: #fff4e5;
   --sidebar: #ffffff;
   --sidebar-foreground: #26332d;
   --sidebar-muted: #7a8780;
@@ -56,8 +56,8 @@
   --paper: #111815;
   --ink: #edf3ef;
   --line: #2b3930;
-  --success: #7ac49a;
-  --warning: #e3b16e;
+  --success: #7ac49a;\n  --success-bg: #20372a;
+  --warning: #e3b16e;\n  --warning-bg: #3c3020;
   --sidebar: #151e19;
   --sidebar-foreground: #edf3ef;
   --sidebar-muted: #9aa89f;
