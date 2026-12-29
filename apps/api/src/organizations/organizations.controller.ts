@@ -138,6 +138,7 @@ export class OrganizationsController {
     @Body() body: { targetMembershipId?: string },
   ) {
     if (!body.targetMembershipId) throw new BadRequestException("targetMembershipId is required");
+    const targetMembershipId = body.targetMembershipId;
     if (organization.role !== "owner") throw new BadRequestException("Only the current owner can transfer ownership");
     return this.database.db.transaction(async (tx) => {
       await tx.select({ id: organizations.id }).from(organizations)
@@ -151,7 +152,7 @@ export class OrganizationsController {
         throw new BadRequestException("Your owner privileges have changed; reload and try again");
       }
       const [target] = await tx.select().from(organizationMemberships).where(and(
-        eq(organizationMemberships.id, body.targetMembershipId),
+        eq(organizationMemberships.id, targetMembershipId),
         eq(organizationMemberships.organizationId, organization.id),
       )).limit(1);
       if (!target || !canTransferOwnership("owner", target.role as OrganizationRole, target.status as "active" | "invited" | "suspended", target.userId === request.user!.id)) {
