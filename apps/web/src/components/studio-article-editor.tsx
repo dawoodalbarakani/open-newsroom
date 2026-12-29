@@ -148,11 +148,11 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
           <CardContent>
             <form onSubmit={save} className="article-editor-form">
               <label htmlFor="article-title">Headline</label>
-              <Input id="article-title" value={values.title} onChange={(event) => updateTitle(event.target.value)} maxLength={180} required disabled={!editable} />
+              <Input id="article-title" dir="auto" value={values.title} onChange={(event) => updateTitle(event.target.value)} maxLength={180} required disabled={!editable} />
               <label htmlFor="article-slug">URL slug</label>
               <Input id="article-slug" value={values.slug} onChange={(event) => update("slug", event.target.value)} maxLength={180} required disabled={!editable} dir="auto" />
               <label htmlFor="article-summary">Summary</label>
-              <textarea id="article-summary" className="article-editor-textarea article-summary-field" value={values.summary} onChange={(event) => update("summary", event.target.value)} maxLength={300} disabled={!editable} />
+              <textarea id="article-summary" dir="auto" className="article-editor-textarea article-summary-field" value={values.summary} onChange={(event) => update("summary", event.target.value)} maxLength={300} disabled={!editable} />
               <label htmlFor="article-body">Article body</label>
               <textarea id="article-body" className="article-editor-textarea article-body-field" value={values.body} onChange={(event) => update("body", event.target.value)} maxLength={200000} disabled={!editable} dir="auto" placeholder="Write your story…" />
               <div className="article-editor-form-footer">
