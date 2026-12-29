@@ -1,6 +1,6 @@
 import type { ArticleInput } from "@open-newsroom/content";
 
-export type NewsroomStory = ArticleInput & { category: string };
+export type NewsroomStory = Omit<ArticleInput, "body"> & { category: string };
 
 export const newsroomStories: NewsroomStory[] = [
   { category: "Platform", title: "A clearer way to publish the stories that matter.", slug: "clearer-way-to-publish", locale: "en", summary: "Open Newsroom brings official announcements, press releases, and editorial updates into one open platform." },
