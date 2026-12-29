@@ -82,8 +82,8 @@ export function StudioAuthGate({ children }: { children: ReactNode }) {
     <StudioSessionContext.Provider value={{ session, organizationId, setOrganizationId }}>
       <div className="studio-session-bar">
         <div><span className="studio-session-avatar">{session.user.displayName.slice(0, 1).toUpperCase()}</span><span><strong>{session.user.displayName}</strong><small>{session.user.email}</small></span></div>
-        <label>{locale === "ar" ? "غرفة الأخبار" : "Newsroom"}
-          <select aria-label="Active newsroom" value={organizationId} onChange={(event) => setOrganizationId(event.target.value)}>
+        <label>{copy.newsroom}
+          <select aria-label={copy.activeNewsroom} value={organizationId} onChange={(event) => setOrganizationId(event.target.value)}>
             {session.organizations.map((organization) => <option key={organization.id} value={organization.id}>{organization.name} · {organization.role}</option>)}
           </select>
         </label>
