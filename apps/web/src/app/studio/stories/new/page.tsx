@@ -4,7 +4,7 @@ import { StudioStories } from "@/components/studio-stories";
 import { ArrowUpRight, FolderOpen, Image, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import "@/app/studio/studio.css";
-import "../[section]/stories.css";
+import "../../[section]/stories.css";
 
 export default function NewStoryPage() {
   return (
