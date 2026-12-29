@@ -28,7 +28,7 @@ export function normalizeSlug(value: string): string {
     .replace(/^-|-$/g, "");
 }
 
-export function validateArticleInput(input: Partial<ArticleInput>): string[] {
+export function validateArticleInput(input: { title?: string; slug?: string; locale?: string; summary?: string }): string[] {
   const errors: string[] = [];
 
   if (!input.title?.trim()) errors.push("Title is required");
