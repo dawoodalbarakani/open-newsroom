@@ -22,6 +22,7 @@ export function useLocale() {
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");
+  const [hydrated, setHydrated] = useState(false);
   const direction = localeDirection(locale);
 
   useEffect(() => {
@@ -29,10 +30,13 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       setLocaleState(normalizeLocale(window.localStorage.getItem(STORAGE_KEY)));
     } catch {
       // Keep the default locale when browser storage is unavailable.
+    } finally {
+      setHydrated(true);
     }
   }, []);
 
   useEffect(() => {
+    if (!hydrated) return;
     document.documentElement.lang = locale;
     document.documentElement.dir = direction;
     document.body.dir = direction;
@@ -41,7 +45,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     } catch {
       // Locale still applies for this session when storage is unavailable.
     }
-  }, [locale, direction]);
+  }, [locale, direction, hydrated]);
 
   function setLocale(nextLocale: Locale) {
     setLocaleState(normalizeLocale(nextLocale));
