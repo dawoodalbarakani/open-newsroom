@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Req, Res, UseGuards } from "@nestjs/common";
+import { Body, Controller, ForbiddenException, Get, Post, Req, Res, UseGuards } from "@nestjs/common";
 import type { Request, Response } from "express";
 import { AuthService, type LoginInput, type RegisterInput } from "./auth.service";
 import { AuthenticatedRequest, JwtAuthGuard } from "./auth.guard";
@@ -16,19 +16,26 @@ const cookieOptions = () => ({
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
 
+  private assertWebOrigin(request: Request) {
+    const expectedOrigin = process.env.WEB_ORIGIN ?? "http://localhost:3000";
+    if (request.headers.origin !== expectedOrigin) throw new ForbiddenException("Requests must originate from the configured newsroom web application");
+  }
+
   private setSessionCookie(response: Response, accessToken: string) {
     response.cookie(COOKIE_NAME, accessToken, cookieOptions());
   }
 
   @Post("register")
-  async register(@Body() body: RegisterInput, @Res({ passthrough: true }) response: Response) {
+  async register(@Req() request: Request, @Body() body: RegisterInput, @Res({ passthrough: true }) response: Response) {
+    this.assertWebOrigin(request);
     const { accessToken, ...result } = await this.auth.register(body);
     this.setSessionCookie(response, accessToken);
     return result;
   }
 
   @Post("login")
-  async login(@Body() body: LoginInput, @Res({ passthrough: true }) response: Response) {
+  async login(@Req() request: Request, @Body() body: LoginInput, @Res({ passthrough: true }) response: Response) {
+    this.assertWebOrigin(request);
     const { accessToken, ...result } = await this.auth.login(body);
     this.setSessionCookie(response, accessToken);
     return result;
@@ -41,7 +48,8 @@ export class AuthController {
   }
 
   @Post("logout")
-  logout(@Res({ passthrough: true }) response: Response) {
+  logout(@Req() request: Request, @Res({ passthrough: true }) response: Response) {
+    this.assertWebOrigin(request);
     response.clearCookie(COOKIE_NAME, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
