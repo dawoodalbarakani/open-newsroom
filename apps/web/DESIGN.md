@@ -10,7 +10,7 @@ A calm, editorial SaaS workspace: structured, trustworthy and content-first. The
 
 - **Color:** warm neutral canvas, white/light card surfaces, deep green-black text, a single restrained terracotta primary action, and semantic success/warning states.
 - **Dark theme:** semantic tokens are provided under `.dark`; consumers should use tokens rather than hard-coded light values.
-- **Typography:** system sans-serif for application UI; serif is reserved for editorial display moments. Use balanced headings, readable line-height and pretty paragraph wrapping.
+- **Typography:** IBM Plex Sans is the primary Latin UI family; IBM Plex Sans Arabic supplies Arabic glyphs and Arabic-first text rendering. Both are loaded with `next/font` and exposed as `--font-ibm-plex-sans` and `--font-ibm-plex-sans-arabic`. The global sans stack falls back between the two families so mixed Arabic/Latin content renders coherently. Serif is reserved for editorial display moments. Use balanced headings, readable line-height and pretty paragraph wrapping.
 - **Spacing:** use the Tailwind spacing scale. Keep dense navigation compact and give primary content consistent page gutters.
 - **Shape:** 0.875rem shared radius, with smaller radii for controls and larger radii only for prominent panels.
 - **Elevation:** subtle card shadow; use borders and surface contrast before stronger shadows.
