@@ -19,6 +19,7 @@ type Article = ArticleEditorValues & {
   status: ArticleStatus;
   updatedAt: string;
   publishedAt: string | null;
+  authorId?: string;
 };
 type Revision = {
   id: string;
@@ -34,7 +35,8 @@ type RevisionsResponse = { revisions: Revision[] };
 const emptyValues: ArticleEditorValues = { title: "", slug: "", summary: "", body: "", locale: "en" };
 
 export function StudioArticleEditor({ articleId }: { articleId: string }) {
-  const { organizationId, session } = useStudioSession();\n  const organizationRole = (session.organizations.find((organization) => organization.id === organizationId)?.role ?? "viewer") as WorkflowRole;
+  const { organizationId, session } = useStudioSession();
+  const organizationRole = (session.organizations.find((organization) => organization.id === organizationId)?.role ?? "viewer") as WorkflowRole;
   const { locale: uiLocale } = useLocale();
   const ar = uiLocale === "ar";
   const copy = ar ? {
@@ -51,11 +53,13 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");\n  const [workflowAction, setWorkflowAction] = useState<ArticleWorkflowAction | null>(null);
+  const [notice, setNotice] = useState("");
+  const [workflowAction, setWorkflowAction] = useState<ArticleWorkflowAction | null>(null);
 
   const basePath = useMemo(() => `/organizations/${encodeURIComponent(organizationId)}/articles/${encodeURIComponent(articleId)}`, [organizationId, articleId]);
   const dirty = isArticleDirty(values, savedValues);
-  const editable = article?.status === "draft";\n  const workflowActions = article ? availableArticleWorkflowActions(article.status, organizationRole, session.user.id, article.authorId ?? "") : [];
+  const editable = article?.status === "draft";
+  const workflowActions = article ? availableArticleWorkflowActions(article.status, organizationRole, session.user.id, article.authorId ?? "") : [];
 
   const load = useCallback(async () => {
     if (!organizationId) return;
@@ -164,7 +168,8 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
       setWorkflowAction(null);
     }
   }
-\n  if (loading) return <div className="studio-content article-editor-state" aria-live="polite" dir={ar ? "rtl" : "ltr"}>{copy.loading}</div>;
+
+  if (loading) return <div className="studio-content article-editor-state" aria-live="polite" dir={ar ? "rtl" : "ltr"}>{copy.loading}</div>;
   if (error && !article) return <div className="studio-content article-editor-state" role="alert"><strong>{copy.openError}</strong><p>{error}</p><Button onClick={() => void load()}>{copy.tryAgain}</Button></div>;
   if (!article) return null;
 
@@ -213,7 +218,8 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
           </CardContent>
         </Card>
       )}
-\n      <div className="article-editor-layout">
+
+      <div className="article-editor-layout">
         <Card className="article-editor-card">
           <CardHeader><CardTitle>{copy.content}</CardTitle></CardHeader>
           <CardContent>
