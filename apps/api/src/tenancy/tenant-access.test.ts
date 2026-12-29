@@ -36,3 +36,19 @@ describe("authorizeOrganizationAction", () => {
     expect(authorizeOrganizationAction({ organizationId: "org-1", userId: "user-1", role: "owner", status: "suspended" }, "members.manage")).toBe(false);
   });
 });
+
+
+describe("ownership transfer policy", () => {
+  it("allows an owner to transfer ownership to another active member", async () => {
+    const { canTransferOwnership } = await import("./tenant-access");
+    expect(canTransferOwnership("owner", "author", "active", false)).toBe(true);
+  });
+
+  it("rejects transfers by admins and transfers to inactive or current memberships", async () => {
+    const { canTransferOwnership } = await import("./tenant-access");
+    expect(canTransferOwnership("admin", "author", "active", false)).toBe(false);
+    expect(canTransferOwnership("owner", "author", "invited", false)).toBe(false);
+    expect(canTransferOwnership("owner", "author", "suspended", false)).toBe(false);
+    expect(canTransferOwnership("owner", "owner", "active", true)).toBe(false);
+  });
+});
