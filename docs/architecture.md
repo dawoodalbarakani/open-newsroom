@@ -12,8 +12,8 @@
 ## Current foundation
 
 - `apps/web`: Next.js public newsroom.
-- `apps/api`: NestJS API and initial PostgreSQL/Drizzle schema.
-- `packages/*`: reserved for shared packages when a real second consumer exists.
+- `apps/api`: NestJS API, Drizzle schema, and PostgreSQL migrations.
+- `packages/content`: shared article contracts, locale/status types, slug normalization, and input validation.
 - `docs/*`: product and engineering documentation.
 
 ## Planned domain modules
@@ -29,6 +29,10 @@
 ## Data isolation
 
 Every organization-owned record must carry an organization identifier. API operations must derive organization access from the authenticated principal, never trust a client-supplied organization ID alone. Cross-tenant access tests are required before multi-tenant functionality is considered production-ready.
+
+## Database migrations
+
+Drizzle schema is in `apps/api/src/db/schema.ts`; committed SQL migrations live in `apps/api/drizzle`. Run `pnpm --filter @open-newsroom/api db:migrate` after setting `DATABASE_URL`. Schema changes must include a migration and be reproducible against an empty PostgreSQL database.
 
 ## Deployment modes
 
