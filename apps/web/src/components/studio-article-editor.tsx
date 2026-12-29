@@ -185,3 +185,18 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
     </div>
   );
 }
+
+export function StudioArticleEditorRoute() {
+  const [articleId, setArticleId] = useState("");
+  const [missingId, setMissingId] = useState(false);
+
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("articleId");
+    if (id) setArticleId(id);
+    else setMissingId(true);
+  }, []);
+
+  if (missingId) return <div className="studio-content article-editor-state" role="alert"><strong>No story selected</strong><p>Open a story from the Stories list to edit it.</p><Button asChild variant="outline"><Link href="/studio/stories">Back to stories</Link></Button></div>;
+  if (!articleId) return <div className="studio-content article-editor-state" aria-live="polite">Opening editor…</div>;
+  return <StudioArticleEditor articleId={articleId} />;
+}
