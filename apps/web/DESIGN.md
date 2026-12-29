@@ -10,7 +10,7 @@ A calm, editorial SaaS workspace: structured, trustworthy and content-first. The
 
 - **Color:** warm neutral canvas, white/light card surfaces, deep green-black text, a single restrained terracotta primary action, and semantic success/warning states.
 - **Dark theme:** semantic tokens are provided under `.dark`; consumers should use tokens rather than hard-coded light values.
-- **Typography:** IBM Plex Sans is the primary Latin UI family; IBM Plex Sans Arabic supplies Arabic glyphs and Arabic-first text rendering. Both are loaded with `next/font` and exposed as `--font-ibm-plex-sans` and `--font-ibm-plex-sans-arabic`. The global sans stack falls back between the two families so mixed Arabic/Latin content renders coherently. Serif is reserved for editorial display moments. Use balanced headings, readable line-height and pretty paragraph wrapping.
+- **Typography:** IBM Plex Sans is the primary Latin UI family; IBM Plex Sans Arabic supplies Arabic glyphs and Arabic-first text rendering. Both are loaded with `next/font` using explicit weights and exposed as `--font-ibm-plex-sans` and `--font-ibm-plex-sans-arabic`. Arabic locale prioritizes IBM Plex Sans Arabic; mixed-script text falls back between both families. Serif is reserved for editorial display moments. Use balanced headings, readable line-height and pretty paragraph wrapping.
 - **Spacing:** use the Tailwind spacing scale. Keep dense navigation compact and give primary content consistent page gutters.
 - **Shape:** 0.875rem shared radius, with smaller radii for controls and larger radii only for prominent panels.
 - **Elevation:** subtle card shadow; use borders and surface contrast before stronger shadows.
@@ -32,7 +32,7 @@ A calm, editorial SaaS workspace: structured, trustworthy and content-first. The
 - Forms stack into one column on mobile; avoid horizontal scrolling except for explicitly scrollable navigation.
 - All layouts must support Arabic RTL and English LTR without relying on left/right-only layout assumptions.
 
-## Usage rules
+## Localization and direction\n\n- The root `LocaleProvider` persists the selected `en` or `ar` locale and synchronizes the document `lang` and `dir` attributes. Arabic maps to RTL; English maps to LTR.\n- Locale changes apply across public pages, authentication and Studio without requiring a route reload. Browser storage failures must not prevent the current-session locale from changing.\n- Use CSS logical properties (`margin-inline-*`, `padding-inline-*`, `border-inline-*`, `inset-inline-*`) instead of physical left/right properties for directional layout.\n- Use `dir="auto"` for user-authored article text and metadata; keep machine identifiers such as email addresses explicitly LTR.\n- Direction is not translation: every user-facing Studio string still needs an Arabic translation before the Studio can be described as fully localized.\n\n## Usage rules
 
 1. Prefer existing primitives over introducing another component library.
 2. Consume semantic tokens; do not create duplicate palette values.
