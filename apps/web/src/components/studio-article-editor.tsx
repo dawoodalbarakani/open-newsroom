@@ -77,11 +77,11 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
       setSavedValues(nextValues);
       setRevisions(history.revisions);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : (uiLocale === "ar" ? "تعذّر فتح هذا المقال" : "Unable to open this article"));
+      setError(cause instanceof Error ? cause.message : "Unable to load this article");
     } finally {
       setLoading(false);
     }
-  }, [organizationId, basePath, uiLocale]);
+  }, [organizationId, basePath]);
 
   useEffect(() => { void load(); }, [load]);
 
