@@ -28,6 +28,8 @@ export function useStudioSession() {
 export function StudioAuthGate({ children }: { children: ReactNode }) {
   const router = useRouter();
   const { locale, toggleLocale } = useLocale();
+  const ar = locale === "ar";
+  const copy = ar ? { loading: "جارٍ تحميل غرفة الأخبار…", connect: "تعذّر الاتصال بغرفة الأخبار", retry: "إعادة المحاولة", noMembership: "لا توجد عضوية نشطة في غرفة الأخبار", noMembershipHint: "تم تسجيل الدخول، لكن الحساب لا يملك عضوية نشطة في أي مؤسسة تحريرية.", newsroom: "غرفة الأخبار", activeNewsroom: "غرفة الأخبار النشطة", signOut: "تسجيل الخروج" } : { loading: "Loading your newsroom…", connect: "We couldn’t connect to your newsroom", retry: "Try again", noMembership: "No active newsroom membership", noMembershipHint: "Your account is signed in, but it does not have an active organization.", newsroom: "Newsroom", activeNewsroom: "Active newsroom", signOut: "Sign out" };
   const [session, setSession] = useState<StudioSession | null>(null);
   const [organizationId, setOrganizationId] = useState("");
   const [loading, setLoading] = useState(true);
@@ -71,10 +73,10 @@ export function StudioAuthGate({ children }: { children: ReactNode }) {
     }
   }
 
-  if (loading) return <main className="studio-auth-state" aria-live="polite"><span className="studio-auth-spinner" /><p>Loading your newsroom…</p></main>;
-  if (error) return <main className="studio-auth-state" role="alert"><strong>We couldn’t connect to your newsroom</strong><p>{error}</p><Button onClick={() => setAttempt((value) => value + 1)}>Try again</Button></main>;
+  if (loading) return <main className="studio-auth-state" aria-live="polite" dir={ar ? "rtl" : "ltr"}><span className="studio-auth-spinner" /><p>{copy.loading}</p></main>;
+  if (error) return <main className="studio-auth-state" role="alert" dir={ar ? "rtl" : "ltr"}><strong>{copy.connect}</strong><p>{error}</p><Button onClick={() => setAttempt((value) => value + 1)}>{copy.retry}</Button></main>;
   if (!session) return null;
-  if (!session.organizations.length) return <main className="studio-auth-state"><strong>No active newsroom membership</strong><p>Your account is signed in, but it does not have an active organization.</p><Button onClick={signOut} variant="outline">Sign out</Button></main>;
+  if (!session.organizations.length) return <main className="studio-auth-state" dir={ar ? "rtl" : "ltr"}><strong>{copy.noMembership}</strong><p>{copy.noMembershipHint}</p><Button onClick={signOut} variant="outline">{copy.signOut}</Button></main>;
 
   return (
     <StudioSessionContext.Provider value={{ session, organizationId, setOrganizationId }}>
@@ -86,7 +88,7 @@ export function StudioAuthGate({ children }: { children: ReactNode }) {
           </select>
         </label>
         <Button variant="ghost" size="sm" onClick={toggleLocale}><Globe2 size={14} />{locale === "ar" ? "English" : "العربية"}</Button>
-        <Button variant="ghost" size="sm" onClick={signOut}>{locale === "ar" ? "تسجيل الخروج" : "Sign out"}</Button>
+        <Button variant="ghost" size="sm" onClick={signOut}>{copy.signOut}</Button>
       </div>
       {children}
     </StudioSessionContext.Provider>
