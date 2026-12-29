@@ -33,7 +33,7 @@ export function StudioSectionPlaceholder({ section }: { section: "media" | "team
   const [title, description, next] = t[section];
   return (
     <main className="studio-shell" dir={direction}>
-      <StudioNavigation activeSection={section as "media" | "team" | "settings" | "help"} />
+      <StudioNavigation activeSection={section} />
       <section className="studio-main">
         <header className="studio-topbar"><div className="breadcrumbs"><Link href="/studio">{t.workspace}</Link><span>/</span><strong>{title}</strong></div><Badge variant="outline">{t.preview}</Badge></header>
         <div className="studio-content section-placeholder">
