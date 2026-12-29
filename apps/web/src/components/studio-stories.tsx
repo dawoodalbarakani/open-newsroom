@@ -33,9 +33,9 @@ export function StudioStories({ initialCreateOpen = false }: { initialCreateOpen
   const { locale: uiLocale } = useLocale();
   const ar = uiLocale === "ar";
   const copy = ar ? {
-    kicker: "مساحة التحرير", title: "القصص", description: "إدارة المسودات والمراجعات والمحتوى المنشور.", newStory: "قصة جديدة", storyTitle: "عنوان القصة", enterHeadline: "أدخل عنواناً رئيسياً", language: "اللغة", createDraft: "إنشاء مسودة", cancel: "إلغاء", all: "الكل", search: "ابحث في القصص…", filter: "تصفية القصص حسب الحالة", allStories: "كل القصص", story: "قصة", stories: "قصص", refresh: "تحديث", loading: "جارٍ تحميل القصص…", loadError: "تعذّر تحميل القصص", tryAgain: "إعادة المحاولة", noMatch: "لا توجد قصص مطابقة", firstTitle: "غرفة الأخبار جاهزة لقصتها الأولى", trySearch: "جرّب عبارة بحث أخرى أو امسح البحث.", firstHint: "أنشئ مسودة لبدء سير العمل التحريري.", firstAction: "أنشئ قصتك الأولى", showing: "تعرض أحدث المقالات لغرفة الأخبار النشطة. افتح أي قصة لتحرير مسودتها ومراجعة سجل الإصدارات.", invalidTitle: "أدخل عنواناً يحتوي على أحرف أو أرقام.", createError: "تعذّر إنشاء هذه القصة", storyColumn: "القصة", status: "الحالة", lastUpdated: "آخر تحديث", updatedOne: "قصة واحدة", updatedMany: "قصص"
+    kicker: "مساحة التحرير", title: "القصص", description: "إدارة المسودات والمراجعات والمحتوى المنشور.", newStory: "قصة جديدة", storyTitle: "عنوان القصة", enterHeadline: "أدخل عنواناً رئيسياً", language: "اللغة", createDraft: "إنشاء مسودة", creating: "جارٍ إنشاء المسودة…", cancel: "إلغاء", all: "الكل", search: "ابحث في القصص…", filter: "تصفية القصص حسب الحالة", allStories: "كل القصص", story: "قصة", stories: "قصص", refresh: "تحديث", loading: "جارٍ تحميل القصص…", loadError: "تعذّر تحميل القصص", tryAgain: "إعادة المحاولة", noMatch: "لا توجد قصص مطابقة", firstTitle: "غرفة الأخبار جاهزة لقصتها الأولى", trySearch: "جرّب عبارة بحث أخرى أو امسح البحث.", firstHint: "أنشئ مسودة لبدء سير العمل التحريري.", firstAction: "أنشئ قصتك الأولى", showing: "تعرض أحدث المقالات لغرفة الأخبار النشطة. افتح أي قصة لتحرير مسودتها ومراجعة سجل الإصدارات.", invalidTitle: "أدخل عنواناً يحتوي على أحرف أو أرقام.", createError: "تعذّر إنشاء هذه القصة", storyColumn: "القصة", status: "الحالة", lastUpdated: "آخر تحديث", updatedOne: "قصة واحدة", updatedMany: "قصص"
   } : {
-    kicker: "EDITORIAL WORKSPACE", title: "Stories", description: "Manage drafts, reviews and published newsroom content.", newStory: "New story", storyTitle: "Story title", enterHeadline: "Enter a headline", language: "Language", createDraft: "Create draft", cancel: "Cancel", all: "All", search: "Search stories…", filter: "Filter stories by status", allStories: "All stories", story: "story", stories: "stories", refresh: "Refresh", loading: "Loading stories…", loadError: "Couldn’t load stories", tryAgain: "Try again", noMatch: "No matching stories", firstTitle: "Your newsroom is ready for its first story", trySearch: "Try another search term or clear your search.", firstHint: "Create a draft to begin your editorial workflow.", firstAction: "Create your first story", showing: "Showing the latest articles for the active newsroom. Open any story to edit its draft and inspect revision history.", invalidTitle: "Enter a title containing letters or numbers.", createError: "Unable to create this story", storyColumn: "Story", status: "Status", lastUpdated: "Last updated", updatedOne: "story", updatedMany: "stories"
+    kicker: "EDITORIAL WORKSPACE", title: "Stories", description: "Manage drafts, reviews and published newsroom content.", newStory: "New story", storyTitle: "Story title", enterHeadline: "Enter a headline", language: "Language", createDraft: "Create draft", creating: "Creating draft…", cancel: "Cancel", all: "All", search: "Search stories…", filter: "Filter stories by status", allStories: "All stories", story: "story", stories: "stories", refresh: "Refresh", loading: "Loading stories…", loadError: "Couldn’t load stories", tryAgain: "Try again", noMatch: "No matching stories", firstTitle: "Your newsroom is ready for its first story", trySearch: "Try another search term or clear your search.", firstHint: "Create a draft to begin your editorial workflow.", firstAction: "Create your first story", showing: "Showing the latest articles for the active newsroom. Open any story to edit its draft and inspect revision history.", invalidTitle: "Enter a title containing letters or numbers.", createError: "Unable to create this story", storyColumn: "Story", status: "Status", lastUpdated: "Last updated", updatedOne: "story", updatedMany: "stories"
   };
   const router = useRouter();
   const [articles, setArticles] = useState<Article[]>([]);
@@ -45,8 +45,9 @@ export function StudioStories({ initialCreateOpen = false }: { initialCreateOpen
   const [error, setError] = useState("");
   const [creating, setCreating] = useState(initialCreateOpen);
   const [title, setTitle] = useState("");
-  const [locale, setLocale] = useState<"en" | "ar">("en");
+  const [locale, setLocale] = useState<"en" | "ar">(uiLocale);
   const [createError, setCreateError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const loadArticles = useCallback(async () => {
     if (!organizationId) return;
@@ -78,7 +79,7 @@ export function StudioStories({ initialCreateOpen = false }: { initialCreateOpen
       setCreateError(copy.invalidTitle);
       return;
     }
-    setCreating(true);
+    setSubmitting(true);
     setCreateError("");
     try {
       const result = await apiRequest<{ article: Article }>(`/organizations/${encodeURIComponent(organizationId)}/articles`, {
@@ -90,7 +91,8 @@ export function StudioStories({ initialCreateOpen = false }: { initialCreateOpen
       router.push(`/studio/stories/editor?articleId=${encodeURIComponent(result.article.id)}`);
     } catch (cause) {
       setCreateError(cause instanceof Error ? cause.message : copy.createError);
-      setCreating(false);
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -103,10 +105,10 @@ export function StudioStories({ initialCreateOpen = false }: { initialCreateOpen
 
       {creating && <Card className="story-create-card"><CardContent>
         <form onSubmit={createStory} className="story-create-form">
-          <div><label htmlFor="story-title">{copy.storyTitle}</label><Input id="story-title" dir="auto" value={title} onChange={(event) => setTitle(event.target.value)} placeholder={copy.enterHeadline} maxLength={180} required autoFocus /></div>
-          <div><label htmlFor="story-locale">{copy.language}</label><select id="story-locale" value={locale} onChange={(event) => setLocale(event.target.value as "en" | "ar")}><option value="en">English</option><option value="ar">العربية</option></select></div>
+          <div><label htmlFor="story-title">{copy.storyTitle}</label><Input id="story-title" dir="auto" value={title} onChange={(event) => setTitle(event.target.value)} placeholder={copy.enterHeadline} maxLength={180} required autoFocus disabled={submitting} /></div>
+          <div><label htmlFor="story-locale">{copy.language}</label><select id="story-locale" value={locale} onChange={(event) => setLocale(event.target.value as "en" | "ar")} disabled={submitting}><option value="en">English</option><option value="ar">العربية</option></select></div>
           {createError && <p className="story-inline-error" role="alert">{createError}</p>}
-          <div className="story-form-actions"><Button type="submit" disabled={creating && !title.trim()}>{copy.createDraft}</Button><Button type="button" variant="ghost" onClick={() => setCreating(false)}>{copy.cancel}</Button></div>
+          <div className="story-form-actions"><Button type="submit" disabled={submitting || !title.trim()}>{submitting ? copy.creating : copy.createDraft}</Button><Button type="button" variant="ghost" onClick={() => setCreating(false)} disabled={submitting}>{copy.cancel}</Button></div>
         </form>
       </CardContent></Card>}
 
