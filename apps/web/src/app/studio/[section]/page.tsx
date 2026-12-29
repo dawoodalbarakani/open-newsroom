@@ -3,7 +3,6 @@ import { StudioTopbar } from "@/components/studio-topbar";
 import { StudioAuthGate } from "@/components/studio-auth-gate";
 import { StudioStories } from "@/components/studio-stories";
 import { notFound } from "next/navigation";
-import { FolderOpen, Image, Settings2, Users } from "lucide-react";
 import "@/app/studio/studio.css";
 import "./section.css";
 import "./stories.css";
