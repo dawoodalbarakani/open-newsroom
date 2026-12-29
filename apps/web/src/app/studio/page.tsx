@@ -14,7 +14,7 @@ import "./studio.css";
 
 const copy = {
   en: {
-    nav: ["Overview", "Stories", "Media library", "Team"], manage: "MANAGE", workspace: "WORKSPACE",
+    nav: ["Overview", "Stories", "Media library", "Team"], manage: "MANAGE", workspaceLabel: "WORKSPACE",
     settings: "Settings", help: "Help center", openSource: "OPEN SOURCE PLATFORM",
     selfHost: "Self-host your newsroom and keep control of your stories.", explore: "Explore the project",
     workspace: "Workspace", overview: "Overview", publicSite: "View public site", newStory: "New story",
@@ -36,7 +36,7 @@ const copy = {
     previewTag: "Preview",
   },
   ar: {
-    nav: ["نظرة عامة", "القصص", "مكتبة الوسائط", "الفريق"], manage: "الإدارة", workspace: "مساحة العمل",
+    nav: ["نظرة عامة", "القصص", "مكتبة الوسائط", "الفريق"], manage: "الإدارة", workspaceLabel: "مساحة العمل",
     settings: "الإعدادات", help: "مركز المساعدة", openSource: "منصة مفتوحة المصدر",
     selfHost: "استضف غرفة أخبارك بنفسك واحتفظ بالتحكم في قصصك.", explore: "استكشف المشروع",
     overview: "نظرة عامة", publicSite: "عرض الموقع العام", newStory: "قصة جديدة",
@@ -78,7 +78,7 @@ function StudioOverview() {
       <aside className="studio-sidebar" aria-label={t.nav[0]}>
         <Link className="studio-brand" href="/"><span className="studio-brand-mark">N</span><span>Open Newsroom<small>EDITORIAL STUDIO</small></span></Link>
         <div className="workspace-switcher"><span className="workspace-avatar">N</span><span><strong>{t.workspace}</strong><small>Workspace</small></span><ArrowUpRight size={14} aria-hidden="true" /></div>
-        <p className="sidebar-label">{t.workspace}</p>
+        <p className="sidebar-label">{t.workspaceLabel}</p>
         <nav className="studio-nav primary-nav">{navigation.map(({ label, href, icon: Icon, active }) => <Link key={href} href={href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}><Icon size={17} strokeWidth={1.8} />{label}</Link>)}</nav>
         <p className="sidebar-label tools-label">{t.manage}</p>
         <nav className="studio-nav"><Link href="/studio/settings"><Settings2 size={17} />{t.settings}</Link><Link href="/studio/help"><CircleHelp size={17} />{t.help}</Link></nav>
