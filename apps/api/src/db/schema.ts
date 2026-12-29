@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { check, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { check, index, pgTable, text, timestamp, uniqueIndex, uuid, integer } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(), email: text("email").notNull().unique(), passwordHash: text("password_hash").notNull(),
@@ -26,12 +26,32 @@ export const organizationMemberships = pgTable("organization_memberships", {
 }));
 
 export const articles = pgTable("articles", {
-  id: uuid("id").defaultRandom().primaryKey(), organizationId: uuid("organization_id").notNull().references(() => organizations.id, { onDelete: "cascade" }),
+  id: uuid("id").defaultRandom().primaryKey(),
+  organizationId: uuid("organization_id").notNull().references(() => organizations.id, { onDelete: "cascade" }),
+  authorId: uuid("author_id").references(() => users.id, { onDelete: "set null" }),
   title: text("title").notNull(), slug: text("slug").notNull(), summary: text("summary").notNull().default(""),
+  body: text("body").notNull().default(""),
   status: text("status").notNull().default("draft"), locale: text("locale").notNull().default("en"),
-  publishedAt: timestamp("published_at", { withTimezone: true }), createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  publishedAt: timestamp("published_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 }, (table) => ({
   organizationSlugLocaleUnique: uniqueIndex("articles_org_slug_locale_unique").on(table.organizationId, table.slug, table.locale),
+  organizationUpdatedIndex: index("articles_org_updated_idx").on(table.organizationId, table.updatedAt),
   statusCheck: check("articles_status_check", sql.raw("status IN ('draft', 'in_review', 'approved', 'scheduled', 'published', 'archived')")),
   localeCheck: check("articles_locale_check", sql.raw("locale IN ('en', 'ar')")),
+}));
+
+export const articleRevisions = pgTable("article_revisions", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  organizationId: uuid("organization_id").notNull().references(() => organizations.id, { onDelete: "cascade" }),
+  articleId: uuid("article_id").notNull().references(() => articles.id, { onDelete: "cascade" }),
+  version: integer("version").notNull(),
+  title: text("title").notNull(), slug: text("slug").notNull(), summary: text("summary").notNull(),
+  body: text("body").notNull(), status: text("status").notNull(),
+  createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => ({
+  articleVersionUnique: uniqueIndex("article_revisions_article_version_unique").on(table.articleId, table.version),
+  organizationCreatedIndex: index("article_revisions_org_created_idx").on(table.organizationId, table.createdAt),
 }));
