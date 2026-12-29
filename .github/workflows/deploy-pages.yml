@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - "apps/web/**"
-      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
       - ".github/workflows/deploy-pages.yml"
 
 permissions:
@@ -29,10 +29,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
       - run: pnpm install --no-frozen-lockfile
       - run: pnpm --filter @open-newsroom/web build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /open-newsroom
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/web/out
-    # GitHub Pages deployment is enabled after the static export phase is validated.
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
