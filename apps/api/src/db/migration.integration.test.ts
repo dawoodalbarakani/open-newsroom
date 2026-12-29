@@ -10,6 +10,7 @@ const databaseUrl = process.env.DATABASE_URL;
 describe.skipIf(!databaseUrl)("PostgreSQL migrations", () => {
   let pool: Pool;
   let db: ReturnType<typeof drizzle>;
+  let testRoleCreated = false;
 
   beforeAll(async () => {
     pool = new Pool({ connectionString: databaseUrl });
@@ -18,7 +19,10 @@ describe.skipIf(!databaseUrl)("PostgreSQL migrations", () => {
   });
 
   afterAll(async () => {
-    await pool.query("DROP ROLE IF EXISTS newsroom_app_test");
+    if (testRoleCreated) {
+      await pool.query("DROP OWNED BY newsroom_app_test");
+      await pool.query("DROP ROLE newsroom_app_test");
+    }
     await pool.end();
   });
 
@@ -40,8 +44,8 @@ describe.skipIf(!databaseUrl)("PostgreSQL migrations", () => {
       { organizationId: beta.id, title: "Hidden", slug: "hidden", locale: "en" },
     ]);
 
-    await pool.query("DROP ROLE IF EXISTS newsroom_app_test");
     await pool.query("CREATE ROLE newsroom_app_test NOLOGIN");
+    testRoleCreated = true;
     await pool.query("GRANT USAGE ON SCHEMA public TO newsroom_app_test");
     await pool.query("GRANT SELECT, INSERT ON articles TO newsroom_app_test");
 
