@@ -2,7 +2,7 @@
 
 An open-source, self-hostable newsroom CMS and editorial publishing platform.
 
-**Status:** Foundation phase — the repository is being built sequentially. Features are marked as implemented only after code and checks exist.
+**Status:** Active development — the foundation and first multi-tenant API slice are implemented; the full editorial CMS is still in progress.
 
 ## Product goals
 
@@ -31,7 +31,7 @@ The initial release is a modular monolith. Redis, Elasticsearch, and microservic
 ```text
 apps/
   web/       Public newsroom
-  api/       NestJS API
+  api/       NestJS API, auth, organization access, and database migrations
 packages/
   content/   Shared content contracts
 docs/        Architecture and development documentation
@@ -41,7 +41,7 @@ docs/        Architecture and development documentation
 
 - Node.js 22+
 - pnpm 10+
-- PostgreSQL 16+ (needed when database-backed modules are enabled)
+- PostgreSQL 16+
 
 ## Getting started
 
@@ -49,25 +49,36 @@ docs/        Architecture and development documentation
 corepack enable
 pnpm install
 cp .env.example .env
+# Set a unique JWT_SECRET (at least 32 bytes) in .env
+# Start PostgreSQL, then run migrations:
+docker compose up -d postgres
+pnpm --filter @open-newsroom/api db:migrate
 pnpm dev
 ```
 
 The web app runs on http://localhost:3000 and the API on http://localhost:4000.
+
+## Multi-tenant API (initial)
+
+- `POST /api/auth/register` — create a user and first organization; creator becomes its owner.
+- `POST /api/auth/login` — exchange credentials for a short-lived bearer token.
+- `GET /api/organizations` — list the authenticated user's active organizations.
+- `GET /api/organizations/:organizationId` — retrieve an organization after membership authorization.
+
+See [Multi-tenancy](docs/multi-tenancy.md) for role semantics, tenant isolation, PostgreSQL RLS, and current hardening gaps.
 
 ## Quality checks
 
 ```bash
 pnpm typecheck
 pnpm test
+pnpm build
 ```
-
-## Configuration
-
-See [.env.example](.env.example). Never commit secrets.
 
 ## Documentation
 
 - [Architecture](docs/architecture.md)
+- [Multi-tenancy](docs/multi-tenancy.md)
 - [Roadmap](docs/roadmap.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
