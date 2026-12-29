@@ -3,7 +3,7 @@ import {
   Param, Patch, Post, Query, Req, UseGuards,
 } from "@nestjs/common";
 import { and, desc, eq } from "drizzle-orm";
-import { nextArticleStatus, validateArticleInput, type ArticleStatus, type ArticleWorkflowAction } from "@open-newsroom/content";
+import { nextArticleStatus, validateArticleInput, type ArticleStatus, type ArticleWorkflowAction } from "./article-policy";
 import { AuthenticatedRequest, JwtAuthGuard } from "../auth/auth.guard";
 import { DatabaseService } from "../db/database.module";
 import { articleRevisions, articles } from "../db/schema";
