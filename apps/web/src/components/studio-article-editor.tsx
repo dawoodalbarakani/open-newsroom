@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowLeft, Clock3, Save, RefreshCw } from "lucide-react";
+import { Archive, ArrowLeft, Check, Clock3, Globe2, RefreshCw, Save, Send, Undo2 } from "lucide-react";
 import { useStudioSession } from "@/components/studio-auth-gate";
 import { useLocale } from "@/components/locale-provider";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { apiRequest } from "@/lib/api";
 import { type ArticleStatus } from "@/lib/article-list-utils";
 import { articleUpdatePayload, isArticleDirty, type ArticleEditorValues } from "@/lib/article-editor-utils";
+import { availableArticleWorkflowActions, type ArticleWorkflowAction, type WorkflowRole } from "@/lib/article-workflow-utils";
 
 type Article = ArticleEditorValues & {
   id: string;
@@ -33,13 +34,13 @@ type RevisionsResponse = { revisions: Revision[] };
 const emptyValues: ArticleEditorValues = { title: "", slug: "", summary: "", body: "", locale: "en" };
 
 export function StudioArticleEditor({ articleId }: { articleId: string }) {
-  const { organizationId } = useStudioSession();
+  const { organizationId, session } = useStudioSession();\n  const organizationRole = (session.organizations.find((organization) => organization.id === organizationId)?.role ?? "viewer") as WorkflowRole;
   const { locale: uiLocale } = useLocale();
   const ar = uiLocale === "ar";
   const copy = ar ? {
-    back: "العودة إلى القصص", kicker: "مساحة التحرير", updated: "آخر تحديث", refresh: "تحديث", content: "محتوى القصة", headline: "العنوان الرئيسي", slug: "معرّف الرابط", summary: "الملخص", body: "نص المقال", placeholder: "اكتب قصتك…", unsaved: "تغييرات غير محفوظة", saved: "كل التغييرات محفوظة", save: "حفظ المسودة", saving: "جارٍ الحفظ…", settings: "إعدادات القصة", language: "اللغة", revisionNote: "تُحفظ التغييرات كإصدار جديد غير قابل للتعديل.", history: "سجل الإصدارات", noRevisions: "لا توجد إصدارات مسجلة.", loading: "جارٍ تحميل المقال…", openError: "تعذّر فتح هذا المقال", tryAgain: "إعادة المحاولة", locked: "هذه القصة {status}. التعديل متاح للمسودات فقط.", savedNotice: "تم حفظ المسودة وتسجيل إصدار جديد.", saveError: "تعذّر حفظ هذه المسودة", missing: "لم يتم اختيار قصة", missingHint: "افتح قصة من قائمة القصص لتحريرها.", editorOpening: "جارٍ فتح المحرر…", version: "الإصدار", state: { draft: "مسودة", in_review: "قيد المراجعة", approved: "معتمد", scheduled: "مجدول", published: "منشور", archived: "مؤرشف" }
+    back: "العودة إلى القصص", kicker: "مساحة التحرير", updated: "آخر تحديث", refresh: "تحديث", content: "محتوى القصة", headline: "العنوان الرئيسي", slug: "معرّف الرابط", summary: "الملخص", body: "نص المقال", placeholder: "اكتب قصتك…", unsaved: "تغييرات غير محفوظة", saved: "كل التغييرات محفوظة", save: "حفظ المسودة", saving: "جارٍ الحفظ…", settings: "إعدادات القصة", language: "اللغة", revisionNote: "تُحفظ التغييرات كإصدار جديد غير قابل للتعديل.", history: "سجل الإصدارات", noRevisions: "لا توجد إصدارات مسجلة.", loading: "جارٍ تحميل المقال…", openError: "تعذّر فتح هذا المقال", tryAgain: "إعادة المحاولة", locked: "هذه القصة {status}. التعديل متاح للمسودات فقط.", savedNotice: "تم حفظ المسودة وتسجيل إصدار جديد.", saveError: "تعذّر حفظ هذه المسودة", missing: "لم يتم اختيار قصة", missingHint: "افتح قصة من قائمة القصص لتحريرها.", editorOpening: "جارٍ فتح المحرر…", version: "الإصدار", workflowTitle: "إجراءات سير العمل", saveBeforeWorkflow: "احفظ التغييرات قبل تنفيذ إجراء تحريري.", workflowBusy: "جارٍ التنفيذ…", workflowSuccess: { "submit-review": "تم إرسال القصة للمراجعة.", approve: "تم اعتماد القصة.", "request-changes": "أُعيدت القصة إلى المسودات.", publish: "تم نشر القصة.", archive: "تمت أرشفة القصة." }, workflowLabels: { "submit-review": "إرسال للمراجعة", approve: "اعتماد القصة", "request-changes": "طلب تعديلات", publish: "نشر القصة", archive: "أرشفة القصة" }, state: { draft: "مسودة", in_review: "قيد المراجعة", approved: "معتمد", scheduled: "مجدول", published: "منشور", archived: "مؤرشف" }
   } : {
-    back: "Back to stories", kicker: "EDITORIAL WORKSPACE", updated: "Updated", refresh: "Refresh", content: "Story content", headline: "Headline", slug: "URL slug", summary: "Summary", body: "Article body", placeholder: "Write your story…", unsaved: "Unsaved changes", saved: "All changes saved", save: "Save draft", saving: "Saving…", settings: "Story settings", language: "Language", revisionNote: "Changes are saved as a new immutable revision.", history: "Revision history", noRevisions: "No revisions recorded.", loading: "Loading article…", openError: "Unable to open this article", tryAgain: "Try again", locked: "This story is {status}. Editing is currently available for drafts only.", savedNotice: "Draft saved. A new revision was recorded.", saveError: "Unable to save this draft", missing: "No story selected", missingHint: "Open a story from the Stories list to edit it.", editorOpening: "Opening editor…", version: "Version", state: { draft: "Draft", in_review: "In review", approved: "Approved", scheduled: "Scheduled", published: "Published", archived: "Archived" }
+    back: "Back to stories", kicker: "EDITORIAL WORKSPACE", updated: "Updated", refresh: "Refresh", content: "Story content", headline: "Headline", slug: "URL slug", summary: "Summary", body: "Article body", placeholder: "Write your story…", unsaved: "Unsaved changes", saved: "All changes saved", save: "Save draft", saving: "Saving…", settings: "Story settings", language: "Language", revisionNote: "Changes are saved as a new immutable revision.", history: "Revision history", noRevisions: "No revisions recorded.", loading: "Loading article…", openError: "Unable to open this article", tryAgain: "Try again", locked: "This story is {status}. Editing is currently available for drafts only.", savedNotice: "Draft saved. A new revision was recorded.", saveError: "Unable to save this draft", missing: "No story selected", missingHint: "Open a story from the Stories list to edit it.", editorOpening: "Opening editor…", version: "Version", workflowTitle: "Editorial workflow", saveBeforeWorkflow: "Save your changes before taking an editorial action.", workflowBusy: "Working…", workflowSuccess: { "submit-review": "Story submitted for editorial review.", approve: "Story approved.", "request-changes": "Story returned to drafts.", publish: "Story published.", archive: "Story archived." }, workflowLabels: { "submit-review": "Submit for review", approve: "Approve story", "request-changes": "Request changes", publish: "Publish story", archive: "Archive story" }, state: { draft: "Draft", in_review: "In review", approved: "Approved", scheduled: "Scheduled", published: "Published", archived: "Archived" }
   };
   const formatStatus = (status: ArticleStatus) => copy.state[status];
   const formatDate = (value: string) => new Intl.DateTimeFormat(uiLocale === "ar" ? "ar-YE" : "en", { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
@@ -50,11 +51,11 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState("");\n  const [workflowAction, setWorkflowAction] = useState<ArticleWorkflowAction | null>(null);
 
   const basePath = useMemo(() => `/organizations/${encodeURIComponent(organizationId)}/articles/${encodeURIComponent(articleId)}`, [organizationId, articleId]);
   const dirty = isArticleDirty(values, savedValues);
-  const editable = article?.status === "draft";
+  const editable = article?.status === "draft";\n  const workflowActions = article ? availableArticleWorkflowActions(article.status, organizationRole, session.user.id, article.authorId ?? "") : [];
 
   const load = useCallback(async () => {
     if (!organizationId) return;
@@ -132,7 +133,38 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
     }
   }
 
-  if (loading) return <div className="studio-content article-editor-state" aria-live="polite" dir={ar ? "rtl" : "ltr"}>{copy.loading}</div>;
+
+  async function runWorkflowAction(action: ArticleWorkflowAction) {
+    if (!article || dirty || saving || workflowAction) return;
+    const path = action === "submit-review" ? "submit-review"
+      : action === "approve" || action === "request-changes" ? "review"
+      : action;
+    const body = action === "approve" || action === "request-changes"
+      ? JSON.stringify({ decision: action === "approve" ? "approve" : "request_changes" })
+      : undefined;
+    setWorkflowAction(action);
+    setError("");
+    setNotice("");
+    try {
+      const result = await apiRequest<ArticleResponse>(`${basePath}/${path}`, {
+        method: "POST",
+        ...(body ? { body } : {}),
+      });
+      setArticle(result.article);
+      setNotice(copy.workflowSuccess[action]);
+      try {
+        const history = await apiRequest<RevisionsResponse>(`${basePath}/revisions`);
+        setRevisions(history.revisions);
+      } catch {
+        // The transition is already committed; keep the updated article visible.
+      }
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : copy.saveError);
+    } finally {
+      setWorkflowAction(null);
+    }
+  }
+\n  if (loading) return <div className="studio-content article-editor-state" aria-live="polite" dir={ar ? "rtl" : "ltr"}>{copy.loading}</div>;
   if (error && !article) return <div className="studio-content article-editor-state" role="alert"><strong>{copy.openError}</strong><p>{error}</p><Button onClick={() => void load()}>{copy.tryAgain}</Button></div>;
   if (!article) return null;
 
@@ -152,7 +184,36 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
       {notice && <p className="article-editor-notice" role="status">{notice}</p>}
       {!editable && <p className="article-editor-lock" role="status">{copy.locked.replace("{status}", formatStatus(article.status).toLocaleLowerCase())}</p>}
 
-      <div className="article-editor-layout">
+
+      {workflowActions.length > 0 && (
+        <Card className="article-workflow-card">
+          <CardHeader><CardTitle>{copy.workflowTitle}</CardTitle></CardHeader>
+          <CardContent>
+            <div className="article-workflow-actions">
+              {workflowActions.map((action) => {
+                const Icon = action === "submit-review" ? Send
+                  : action === "approve" ? Check
+                  : action === "request-changes" ? Undo2
+                  : action === "publish" ? Globe2 : Archive;
+                return (
+                  <Button
+                    key={action}
+                    type="button"
+                    variant={action === "publish" ? "default" : action === "archive" ? "destructive" : "outline"}
+                    onClick={() => void runWorkflowAction(action)}
+                    disabled={!!workflowAction || saving || dirty}
+                  >
+                    <Icon size={14} />
+                    {workflowAction === action ? copy.workflowBusy : copy.workflowLabels[action]}
+                  </Button>
+                );
+              })}
+            </div>
+            {dirty && <p className="article-workflow-hint">{copy.saveBeforeWorkflow}</p>}
+          </CardContent>
+        </Card>
+      )}
+\n      <div className="article-editor-layout">
         <Card className="article-editor-card">
           <CardHeader><CardTitle>{copy.content}</CardTitle></CardHeader>
           <CardContent>
