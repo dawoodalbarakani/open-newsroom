@@ -1,10 +1,10 @@
 import { BadRequestException, Body, ConflictException, Controller, Get, NotFoundException, Param, Patch, Post, Req, UseGuards } from "@nestjs/common";
-import { and, desc, eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { DatabaseService } from "../db/database.module";
-import { organizationAuditLogs, organizationMemberships, organizations, users } from "../db/schema";
+import { organizationMemberships, organizations, users } from "../db/schema";
 import { AuthenticatedRequest, JwtAuthGuard } from "../auth/auth.guard";
 import { CurrentOrganization, OrganizationAccessGuard, RequireOrganizationAction } from "../tenancy/organization-access";
-import { canTransferOwnership, type OrganizationRole } from "../tenancy/tenant-access";
+import type { OrganizationRole } from "../tenancy/tenant-access";
 
 const MEMBER_ROLES = ["admin", "editor", "author", "viewer"] as const;
 type MemberRole = (typeof MEMBER_ROLES)[number];
@@ -81,7 +81,7 @@ export class OrganizationsController {
   ) {
     const email = body.email?.trim().toLowerCase();
     const role = body.role ?? "author";
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new BadRequestException("A valid email is required");
+    if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) throw new BadRequestException("A valid email is required");
     if (!(MEMBER_ROLES as readonly string[]).includes(role)) throw new BadRequestException("A valid non-owner member role is required");
     if (organization.role === "admin" && role === "admin") throw new BadRequestException("Only an owner can invite another administrator");
     const [user] = await this.database.db.select({ id: users.id }).from(users).where(eq(users.email, email)).limit(1);
@@ -114,63 +114,6 @@ export class OrganizationsController {
     return { membership };
   }
 
-  @Get(":organizationId/audit-logs")
-  @UseGuards(OrganizationAccessGuard)
-  @RequireOrganizationAction("audit.read")
-  async listAuditLogs(@CurrentOrganization() organization: { id: string }) {
-    return this.database.withOrganizationScope(organization.id, async (tx) => {
-      const events = await tx.select({
-        id: organizationAuditLogs.id, actorUserId: organizationAuditLogs.actorUserId,
-        action: organizationAuditLogs.action, targetMembershipId: organizationAuditLogs.targetMembershipId,
-        details: organizationAuditLogs.details, createdAt: organizationAuditLogs.createdAt,
-      }).from(organizationAuditLogs)
-        .where(eq(organizationAuditLogs.organizationId, organization.id))
-        .orderBy(desc(organizationAuditLogs.createdAt))
-        .limit(100);
-      return { events };
-    });
-  }
-  @Post(":organizationId/transfer-ownership")
-  @UseGuards(OrganizationAccessGuard)
-  @RequireOrganizationAction("members.manage")
-  async transferOwnership(
-    @CurrentOrganization() organization: { id: string; role: string },
-    @Req() request: AuthenticatedRequest,
-    @Body() body: { targetMembershipId?: string },
-  ) {
-    if (!body.targetMembershipId) throw new BadRequestException("targetMembershipId is required");
-    const targetMembershipId = body.targetMembershipId;
-    if (organization.role !== "owner") throw new BadRequestException("Only the current owner can transfer ownership");
-    return this.database.withOrganizationScope(organization.id, async (tx) => {
-      await tx.select({ id: organizations.id }).from(organizations)
-        .where(eq(organizations.id, organization.id)).for("update");
-      const [currentOwner] = await tx.select().from(organizationMemberships).where(and(
-        eq(organizationMemberships.organizationId, organization.id),
-        eq(organizationMemberships.userId, request.user!.id),
-        eq(organizationMemberships.status, "active"),
-      )).limit(1);
-      if (!currentOwner || currentOwner.role !== "owner") {
-        throw new BadRequestException("Your owner privileges have changed; reload and try again");
-      }
-      const [target] = await tx.select().from(organizationMemberships).where(and(
-        eq(organizationMemberships.id, targetMembershipId),
-        eq(organizationMemberships.organizationId, organization.id),
-      )).limit(1);
-      if (!target || !canTransferOwnership("owner", target.role as OrganizationRole, target.status as "active" | "invited" | "suspended", target.userId === request.user!.id)) {
-        throw new BadRequestException("Ownership can only be transferred to another active organization member");
-      }
-      await tx.update(organizationMemberships).set({ role: "admin" }).where(eq(organizationMemberships.id, currentOwner.id));
-      const [newOwner] = await tx.update(organizationMemberships).set({ role: "owner" })
-        .where(eq(organizationMemberships.id, target.id))
-        .returning({ id: organizationMemberships.id, userId: organizationMemberships.userId, role: organizationMemberships.role });
-      await tx.insert(organizationAuditLogs).values({
-        organizationId: organization.id, actorUserId: request.user!.id, action: "organization.ownership_transferred",
-        targetMembershipId: target.id, details: { previousOwnerUserId: request.user!.id, newOwnerUserId: target.userId },
-      });
-      return { ownership: { previousOwnerRole: "admin", newOwner } };
-    });
-  }
-
   @Patch(":organizationId/members/:membershipId")
   @UseGuards(OrganizationAccessGuard)
   @RequireOrganizationAction("members.manage")
@@ -192,17 +135,10 @@ export class OrganizationsController {
     if (organization.role === "admin" && (target.role === "admin" || body.role === "admin")) {
       throw new BadRequestException("Only an owner can manage administrator memberships");
     }
-    return this.database.withOrganizationScope(organization.id, async (tx) => {
-      const [updated] = await tx.update(organizationMemberships)
-        .set({ ...(body.role ? { role: body.role as OrganizationRole } : {}), ...(body.status ? { status: body.status } : {}) })
-        .where(eq(organizationMemberships.id, membershipId))
-        .returning({ id: organizationMemberships.id, userId: organizationMemberships.userId, role: organizationMemberships.role, status: organizationMemberships.status });
-      await tx.insert(organizationAuditLogs).values({
-        organizationId: organization.id, actorUserId: request.user!.id, action: "organization.member.updated",
-        targetMembershipId: membershipId,
-        details: { before: { role: target.role, status: target.status }, after: { role: updated.role, status: updated.status } },
-      });
-      return { membership: updated };
-    });
+    const [updated] = await this.database.db.update(organizationMemberships)
+      .set({ ...(body.role ? { role: body.role as OrganizationRole } : {}), ...(body.status ? { status: body.status } : {}) })
+      .where(eq(organizationMemberships.id, membershipId))
+      .returning({ id: organizationMemberships.id, userId: organizationMemberships.userId, role: organizationMemberships.role, status: organizationMemberships.status });
+    return { membership: updated };
   }
 }

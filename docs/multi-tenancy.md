@@ -22,8 +22,6 @@ Only active memberships authorize access. A user's role in one organization neve
 - POST /api/auth/login — verifies credentials and returns a one-hour HS256 bearer access token.
 - GET /api/organizations — lists the authenticated user's active organization memberships.
 - GET /api/organizations/:organizationId — requires an active membership in that exact organization.
-- GET /api/organizations/:organizationId/audit-logs — returns the latest 100 audit events for owners and admins.
-- POST /api/organizations/:organizationId/transfer-ownership — owner-only transfer to another active member; previous owner becomes admin.
 
 Registration requires a password of at least 12 characters and a globally unique email. Configure JWT_SECRET with at least 32 bytes and DATABASE_URL before running the API. Passwords are stored as bcrypt hashes, never as plaintext.
 
@@ -45,4 +43,4 @@ All new tenant-owned tables must receive equivalent RLS policies in their migrat
 
 ## Remaining production hardening
 
-The current API now supports additional organizations, account-to-account invitations, invitation acceptance, and membership role/status management. Invitations currently require the invitee to have an account and do not send email. Before production exposure, add email delivery and expiring invitation tokens, email verification, refresh-token rotation and revocation, rate limiting, class-based DTO validation, password reset, audit events for all membership changes, owner recovery, and transaction-scoped RLS context around every tenant data operation. The audit log is tenant-isolated by PostgreSQL RLS; use a non-superuser application role and set app.current_organization_id transaction-locally after membership authorization. The current organization read endpoint is membership-gated; article endpoints must not be exposed until their transaction context sets the RLS variable.
+The current API now supports additional organizations, account-to-account invitations, invitation acceptance, and membership role/status management. Invitations currently require the invitee to have an account and do not send email. Before production exposure, add email delivery and expiring invitation tokens, email verification, refresh-token rotation and revocation, rate limiting, class-based DTO validation, password reset, audit logging, owner transfer/recovery, and transaction-scoped RLS context around every tenant data operation. The current organization read endpoint is membership-gated; article endpoints must not be exposed until their transaction context sets the RLS variable.

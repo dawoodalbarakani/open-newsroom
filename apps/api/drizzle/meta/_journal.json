@@ -15,13 +15,6 @@
       "when": 1798578300000,
       "tag": "0001_multi_tenant",
       "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1798578600000,
-      "tag": "0002_organization_audit",
-      "breakpoints": true
     }
   ]
 }

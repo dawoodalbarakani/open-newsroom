@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { check, jsonb, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { check, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(), email: text("email").notNull().unique(), passwordHash: text("password_hash").notNull(),
@@ -35,13 +35,3 @@ export const articles = pgTable("articles", {
   statusCheck: check("articles_status_check", sql.raw("status IN ('draft', 'in_review', 'approved', 'scheduled', 'published', 'archived')")),
   localeCheck: check("articles_locale_check", sql.raw("locale IN ('en', 'ar')")),
 }));
-
-export const organizationAuditLogs = pgTable("organization_audit_logs", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  organizationId: uuid("organization_id").notNull().references(() => organizations.id, { onDelete: "cascade" }),
-  actorUserId: uuid("actor_user_id").references(() => users.id, { onDelete: "set null" }),
-  action: text("action").notNull(),
-  targetMembershipId: uuid("target_membership_id").references(() => organizationMemberships.id, { onDelete: "set null" }),
-  details: jsonb("details").$type<Record<string, unknown>>().notNull().default({}),
-  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-});
