@@ -16,14 +16,16 @@ export function getAccessToken(request: Request): string | undefined {
   }
 }
 
+export function usesCookieSession(request: Request): boolean {
+  return !request.headers.authorization?.startsWith("Bearer ") && Boolean(getAccessToken(request));
+}
+
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
-    const authorization = request.headers.authorization;
     const token = getAccessToken(request);
-    const isCookieSession = !authorization && Boolean(token);
-    if (isCookieSession && !["GET", "HEAD", "OPTIONS"].includes(request.method)) {
+    if (usesCookieSession(request) && !["GET", "HEAD", "OPTIONS"].includes(request.method)) {
       const expectedOrigin = process.env.WEB_ORIGIN ?? "http://localhost:3000";
       if (request.headers.origin !== expectedOrigin) throw new UnauthorizedException("Invalid request origin");
     }
