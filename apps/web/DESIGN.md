@@ -40,3 +40,7 @@ A calm, editorial SaaS workspace: structured, trustworthy and content-first. The
 4. Give every empty state one clear next action.
 5. Keep focus visible and ensure every interactive control has an accessible name.
 6. Never present roadmap items or placeholder data as live product metrics.
+
+## Semantic status tokens
+
+Use `--success`, `--success-bg`, `--warning`, and `--warning-bg` for status badges and indicators. Avoid hard-coded success/warning palettes in new UI. The `.dark` theme overrides these semantic tokens.
