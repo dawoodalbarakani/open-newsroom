@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StudioAuthGate } from "@/components/studio-auth-gate";
 import {
   ArrowUpRight, Bell, BookOpen, ChartNoAxesColumn, ChevronDown, CircleHelp, FilePlus2,
   Files, Image, LayoutDashboard, Plus, Search, Settings2, Users,
