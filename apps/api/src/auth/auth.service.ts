@@ -1,7 +1,7 @@
 import { ConflictException, Injectable, UnauthorizedException } from "@nestjs/common";
 import { SignJWT } from "jose";
 import { compare, hash } from "bcryptjs";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { DatabaseService } from "../db/database.module";
 import { organizationMemberships, organizations, users } from "../db/schema";
 
@@ -60,5 +60,26 @@ export class AuthService {
       user: { id: user.id, email: user.email, displayName: user.displayName },
       accessToken: await this.issueToken(user.id), tokenType: "Bearer", expiresIn: 3600,
     };
+  }
+
+  async getSession(userId: string) {
+    const [user] = await this.database.db.select({
+      id: users.id, email: users.email, displayName: users.displayName,
+    }).from(users).where(eq(users.id, userId)).limit(1);
+    if (!user) throw new UnauthorizedException("Session user no longer exists");
+    const memberships = await this.database.db.select({
+      id: organizations.id, name: organizations.name, slug: organizations.slug, role: organizationMemberships.role,
+    }).from(organizationMemberships)
+      .innerJoin(organizations, eq(organizations.id, organizationMemberships.organizationId))
+      .where(and(eq(organizationMemberships.userId, userId), eq(organizationMemberships.status, "active")));
+    const invitations = await this.database.db.select({
+      membershipId: organizationMemberships.id,
+      organizationId: organizations.id,
+      organizationName: organizations.name,
+      role: organizationMemberships.role,
+    }).from(organizationMemberships)
+      .innerJoin(organizations, eq(organizations.id, organizationMemberships.organizationId))
+      .where(and(eq(organizationMemberships.userId, userId), eq(organizationMemberships.status, "invited")));
+    return { user, organizations: memberships, invitations };
   }
 }

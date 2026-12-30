@@ -20,7 +20,7 @@ export default function HomePage() {
         <div className="section-heading"><div><p className="eyebrow">THE LATEST</p><h2>From the newsroom.</h2></div><span className="story-count">01 — {String(newsroomStories.length).padStart(2, "0")}</span></div>
         <div className="story-grid">{newsroomStories.map((story, index) => <article className="story-card" key={story.slug}><div className={`story-art ${index === 0 ? "ink" : index === 1 ? "sand" : "blue"}`}><span className="art-index">0{index + 1}</span><span className="art-symbol">{index === 0 ? "✳" : index === 1 ? "↗" : "文"}</span></div><div className="story-meta"><span>{story.category}</span><time>Coming next</time></div><h3>{story.title}</h3><p>{story.summary}</p><a href="https://github.com/dawoodalbarakani/open-newsroom" aria-label={`Read more about ${story.title}`}>Read story <span aria-hidden="true">↗</span></a></article>)}</div>
       </section>
-      <footer><a className="brand" href={basePath || "/"}><span className="brand-mark">N</span> Open Newsroom</a><span>Open standards. Independent publishing.</span><span>© 2026 Open Newsroom</span></footer>
+      <footer className="site-footer"><a className="brand" href={basePath || "/"}><span className="brand-mark">N</span> Open Newsroom</a><span>Open standards. Independent publishing.</span><span>© 2026 Open Newsroom</span></footer>
     </main>
   );
 }

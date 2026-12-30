@@ -55,3 +55,33 @@ export const articleRevisions = pgTable("article_revisions", {
   articleVersionUnique: uniqueIndex("article_revisions_article_version_unique").on(table.articleId, table.version),
   organizationCreatedIndex: index("article_revisions_org_created_idx").on(table.organizationId, table.createdAt),
 }));
+
+export const mediaAssets = pgTable("media_assets", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  organizationId: uuid("organization_id").notNull().references(() => organizations.id, { onDelete: "cascade" }),
+  uploadedBy: uuid("uploaded_by").references(() => users.id, { onDelete: "set null" }),
+  filename: text("filename").notNull(),
+  mimeType: text("mime_type").notNull(),
+  byteSize: integer("byte_size").notNull(),
+  storageKey: text("storage_key").notNull().unique(),
+  altText: text("alt_text").notNull().default(""),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => ({
+  organizationCreatedIndex: index("media_assets_org_created_idx").on(table.organizationId, table.createdAt),
+  mimeTypeCheck: check("media_assets_mime_type_check", sql.raw("mime_type IN ('image/jpeg', 'image/png', 'image/gif', 'image/webp')")),
+  byteSizeCheck: check("media_assets_byte_size_check", sql.raw("byte_size > 0 AND byte_size <= 8388608")),
+}));
+
+export const articleMedia = pgTable("article_media", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  organizationId: uuid("organization_id").notNull().references(() => organizations.id, { onDelete: "cascade" }),
+  articleId: uuid("article_id").notNull().references(() => articles.id, { onDelete: "cascade" }),
+  mediaId: uuid("media_id").notNull().references(() => mediaAssets.id, { onDelete: "cascade" }),
+  position: integer("position").notNull().default(0),
+  altText: text("alt_text").notNull().default(""),
+  caption: text("caption").notNull().default(""),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => ({
+  articleMediaUnique: uniqueIndex("article_media_article_asset_unique").on(table.articleId, table.mediaId),
+  organizationArticleIndex: index("article_media_org_article_idx").on(table.organizationId, table.articleId),
+}));
