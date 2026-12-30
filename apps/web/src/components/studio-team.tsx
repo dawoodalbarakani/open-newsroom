@@ -126,6 +126,10 @@ export function StudioTeam() {
   }
 
   return (
+    <div className="studio-shell" dir={direction}>
+      <StudioNavigation activeSection="team" />
+      <section className="studio-main">
+        <header className="studio-topbar"><div className="breadcrumbs"><span>{ar ? "مساحة العمل" : "Workspace"}</span><span>/</span><strong>{copy.title}</strong></div><Badge variant="outline">{ar ? "إدارة الأعضاء" : "Member administration"}</Badge></header>
     <main className="studio-content studio-team-page" dir={direction}>
       <div className="page-heading">
         <div><p className="studio-kicker">{copy.kicker}</p><h1>{copy.title}</h1><p>{copy.description}</p></div>
@@ -175,5 +179,7 @@ export function StudioTeam() {
         </CardContent>
       </Card>
     </main>
+      </section>
+    </div>
   );
 }
