@@ -61,7 +61,8 @@ export function StudioTeam() {
   const [email, setEmail] = useState("");
   const [inviteRole, setInviteRole] = useState<TeamRole>("author");
   const [inviting, setInviting] = useState(false);
-  const [busyMemberId, setBusyMemberId] = useState("");\n  const [acceptingInvitationId, setAcceptingInvitationId] = useState("");
+  const [busyMemberId, setBusyMemberId] = useState("");
+  const [acceptingInvitationId, setAcceptingInvitationId] = useState("");
 
   const loadMembers = useCallback(async (quiet = false) => {
     if (!organizationId) return;
@@ -149,6 +150,22 @@ export function StudioTeam() {
       </div>
       {error && <div className="team-feedback team-feedback-error" role="alert">{error}</div>}
       {notice && <div className="team-feedback team-feedback-success" role="status">{notice}</div>}
+
+      {session.invitations.length > 0 && (
+        <Card className="team-invite-card">
+          <CardHeader><CardTitle>{copy.invitationTitle}</CardTitle></CardHeader>
+          <CardContent className="team-incoming-invitations">
+            {session.invitations.map((invitation) => (
+              <div className="team-incoming-invitation" key={invitation.membershipId}>
+                <div><strong>{invitation.organizationName}</strong><small>{copy[invitation.role as TeamRole]}</small></div>
+                <Button size="sm" disabled={acceptingInvitationId === invitation.membershipId} onClick={() => void acceptInvitation(invitation.membershipId)}>
+                  {acceptingInvitationId === invitation.membershipId ? copy.accepting : copy.accept}
+                </Button>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      )}
 
       {canManage && (
         <Card className="team-invite-card">
