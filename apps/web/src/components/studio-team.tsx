@@ -5,7 +5,7 @@ import { useStudioSession } from "@/components/studio-auth-gate";
 import { StudioNavigation } from "@/components/studio-navigation";
 import { useLocale } from "@/components/locale-provider";
 import { apiRequest } from "@/lib/api";
-import { canManageTeamMember, canManageTeamMembers, teamRoleLabel, teamStatusLabel, type TeamRole, type TeamStatus } from "@/lib/team-utils";
+import { canManageTeamMember, canManageTeamMembers, type TeamRole, type TeamStatus } from "@/lib/team-utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
