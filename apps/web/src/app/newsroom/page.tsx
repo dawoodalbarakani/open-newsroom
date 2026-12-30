@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { apiRequest } from "@/lib/api";
 import "./newsroom.css";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";\n\ntype Article = {
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+type Article = {
   id: string; title: string; slug: string; summary: string; locale: "en" | "ar";
   publishedAt: string | null; updatedAt: string; body?: string;
 };
@@ -63,7 +65,7 @@ export default function PublicNewsroomPage() {
         </form>}
       </section>
       <section className="public-newsroom-content">
-        {newsroom && <div className="public-section-heading"><div><p className="public-eyebrow">{isArabic ? "أحدث المنشورات" : "LATEST STORIES"}</p><h2>{isArabic ? "من غرفة الأخبار" : "From the newsroom"}</h2></div>{article && <button className="back-to-stories" onClick={() => { setArticle(null); setActiveSlug(null); }}>{isArabic ? "كل الأخبار" : "All stories"}</button>}</div>}
+        {newsroom && <div className="public-section-heading"><div><p className="public-eyebrow">{isArabic ? "أحدث المنشورات" : "LATEST STORIES"}</p><h2>{isArabic ? "من غرفة الأخبار" : "From the newsroom"}</h2></div>{article && <button className="back-to-stories" onClick={() => { setArticle(null); }}>{isArabic ? "كل الأخبار" : "All stories"}</button>}</div>}
         {loading && <p className="newsroom-state" role="status">{isArabic ? "جارٍ التحميل…" : "Loading…"}</p>}
         {error && <p className="newsroom-error" role="alert">{error}</p>}
         {article && <article className="public-article"><p className="public-eyebrow">{article.publishedAt ? new Date(article.publishedAt).toLocaleDateString(isArabic ? "ar" : "en", { dateStyle: "long" }) : ""}</p><h2>{article.title}</h2><p className="public-article-summary">{article.summary}</p><div className="public-article-body">{article.body}</div></article>}
