@@ -32,7 +32,7 @@ function readFileAsBase64(file: File): Promise<string> {
 
 export function StudioMedia() {
   const { locale, direction } = useLocale();
-  const { organizationId } = useStudioSession();
+  const { organizationId, session } = useStudioSession();
   const ar = locale === "ar";
   const copy = ar ? {
     title: "مكتبة الوسائط", description: "ارفع الصور ونظّمها واربطها بمقالات غرفة الأخبار.",
@@ -62,7 +62,7 @@ export function StudioMedia() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const actorRole = useStudioSession().session.organizations.find((item) => item.id === organizationId)?.role;
+  const actorRole = session.organizations.find((item) => item.id === organizationId)?.role;
   const canUpload = ["owner", "admin", "editor", "author"].includes(actorRole ?? "");
 
   const load = useCallback(async () => {
