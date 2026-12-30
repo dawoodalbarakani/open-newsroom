@@ -27,13 +27,13 @@ const roleOptions: TeamRole[] = ["admin", "editor", "author", "viewer"];
 
 export function StudioTeam() {
   const { locale, direction } = useLocale();
-  const { session, organizationId } = useStudioSession();
+  const { session, organizationId, refreshSession } = useStudioSession();
   const ar = locale === "ar";
   const actorRole = session.organizations.find((organization) => organization.id === organizationId)?.role as TeamRole | undefined;
   const canManage = actorRole ? canManageTeamMembers(actorRole) : false;
   const copy = ar ? {
     kicker: "إدارة غرفة الأخبار", title: "الفريق", description: "إدارة أعضاء المؤسسة وأدوارهم وصلاحياتهم التحريرية.",
-    inviteTitle: "دعوة عضو", email: "البريد الإلكتروني", role: "الدور", invite: "إرسال الدعوة", inviting: "جارٍ إرسال الدعوة…",
+    invitationTitle: "الدعوات الواردة", accept: "قبول الدعوة", accepting: "جارٍ القبول…", accepted: "تم قبول الدعوة", inviteTitle: "دعوة عضو", email: "البريد الإلكتروني", role: "الدور", invite: "إرسال الدعوة", inviting: "جارٍ إرسال الدعوة…",
     members: "أعضاء الفريق", refresh: "تحديث", search: "ابحث بالاسم أو البريد الإلكتروني", loading: "جارٍ تحميل أعضاء الفريق…",
     empty: "لا يوجد أعضاء مطابقون", noMembers: "لم تتم إضافة أعضاء بعد.", inviteHint: "يمكن دعوة الحسابات المسجلة في Open Newsroom فقط. لا يتم إرسال بريد إلكتروني في هذه المرحلة.",
     active: "نشط", suspend: "إيقاف", activate: "إعادة التفعيل", pending: "بانتظار القبول", suspended: "موقوف",
@@ -43,7 +43,7 @@ export function StudioTeam() {
     invitePending: "دعوة معلّقة", joined: "تاريخ الانضمام", saving: "جارٍ الحفظ…", currentUser: "أنت",
   } : {
     kicker: "NEWSROOM ADMINISTRATION", title: "Team", description: "Manage organization members and their editorial roles and access.",
-    inviteTitle: "Invite a member", email: "Email address", role: "Role", invite: "Create invitation", inviting: "Creating invitation…",
+    invitationTitle: "Incoming invitations", accept: "Accept invitation", accepting: "Accepting…", accepted: "Invitation accepted", inviteTitle: "Invite a member", email: "Email address", role: "Role", invite: "Create invitation", inviting: "Creating invitation…",
     members: "Team members", refresh: "Refresh", search: "Search by name or email", loading: "Loading team members…",
     empty: "No matching members", noMembers: "No members have been added yet.", inviteHint: "Only existing Open Newsroom accounts can be invited. Email delivery is not configured yet.",
     active: "Active", suspend: "Suspend", activate: "Reactivate", pending: "Invitation pending", suspended: "Suspended",
@@ -61,7 +61,7 @@ export function StudioTeam() {
   const [email, setEmail] = useState("");
   const [inviteRole, setInviteRole] = useState<TeamRole>("author");
   const [inviting, setInviting] = useState(false);
-  const [busyMemberId, setBusyMemberId] = useState("");
+  const [busyMemberId, setBusyMemberId] = useState("");\n  const [acceptingInvitationId, setAcceptingInvitationId] = useState("");
 
   const loadMembers = useCallback(async (quiet = false) => {
     if (!organizationId) return;
@@ -103,6 +103,19 @@ export function StudioTeam() {
       setError(cause instanceof Error ? cause.message : copy.inviteError);
     } finally {
       setInviting(false);
+    }
+  }
+
+  async function acceptInvitation(membershipId: string) {
+    setAcceptingInvitationId(membershipId); setError(""); setNotice("");
+    try {
+      await apiRequest(`/organizations/invitations/${membershipId}/accept`, { method: "POST" });
+      setNotice(copy.accepted);
+      refreshSession();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : copy.saveError);
+    } finally {
+      setAcceptingInvitationId("");
     }
   }
 
