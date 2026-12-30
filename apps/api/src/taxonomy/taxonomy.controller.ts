@@ -16,7 +16,7 @@ export class TaxonomyController {
   constructor(private readonly database: DatabaseService) {}
 
   @Get("categories")
-  @RequireOrganizationAction("taxonomy.manage")
+  @RequireOrganizationAction("articles.read")
   async list(@CurrentOrganization() organization: OrganizationContext) {
     const items = await this.database.withOrganizationScope(organization.id, (tx) =>
       tx.select().from(categories).where(eq(categories.organizationId, organization.id)).orderBy(asc(categories.name)));
