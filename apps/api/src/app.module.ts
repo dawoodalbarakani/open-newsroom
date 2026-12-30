@@ -5,6 +5,7 @@ import { DatabaseModule } from "./db/database.module";
 import { HealthController } from "./health.controller";
 import { OrganizationsModule } from "./organizations/organizations.module";
 import { MediaModule } from "./media/media.module";
+import { PublicNewsroomModule } from "./public-newsroom/public-newsroom.module";
 
-@Module({ imports: [DatabaseModule, AuthModule, OrganizationsModule, ArticlesModule, MediaModule], controllers: [HealthController] })
+@Module({ imports: [DatabaseModule, AuthModule, OrganizationsModule, ArticlesModule, MediaModule, PublicNewsroomModule], controllers: [HealthController] })
 export class AppModule {}
