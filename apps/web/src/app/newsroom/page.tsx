@@ -13,7 +13,6 @@ type ArticleResponse = { newsroom: { name: string; slug: string }; article: Arti
 
 export default function PublicNewsroomPage() {
   const [organizationSlug, setOrganizationSlug] = useState("");
-  const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const [locale, setLocale] = useState<"en" | "ar">("en");
   const [newsroom, setNewsroom] = useState<NewsroomResponse["newsroom"] | null>(null);
   const [items, setItems] = useState<Article[]>([]);
@@ -25,7 +24,7 @@ export default function PublicNewsroomPage() {
   useEffect(() => {
     if (!submitted || !organizationSlug.trim()) return;
     let cancelled = false;
-    setLoading(true); setError(""); setArticle(null); setActiveSlug(null);
+    setLoading(true); setError(""); setArticle(null);
     apiRequest<NewsroomResponse>(`/public/newsrooms/${encodeURIComponent(organizationSlug.trim())}/articles?locale=${locale}`)
       .then((result) => { if (!cancelled) { setNewsroom(result.newsroom); setItems(result.articles); } })
       .catch((reason: unknown) => { if (!cancelled) setError(reason instanceof Error ? reason.message : "Unable to load this newsroom"); })
@@ -37,7 +36,7 @@ export default function PublicNewsroomPage() {
     setLoading(true); setError("");
     try {
       const result = await apiRequest<ArticleResponse>(`/public/newsrooms/${encodeURIComponent(organizationSlug.trim())}/articles/${encodeURIComponent(slug)}?locale=${locale}`);
-      setNewsroom(result.newsroom); setArticle(result.article); setActiveSlug(slug);
+      setNewsroom(result.newsroom); setArticle(result.article);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Unable to load this story");
     } finally { setLoading(false); }
