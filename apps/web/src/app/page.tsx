@@ -7,13 +7,13 @@ export default function HomePage() {
     <main>
       <header className="topbar">
         <a className="brand" href={basePath || "/"} aria-label="Open Newsroom home"><span className="brand-mark">N</span> Open Newsroom</a>
-        <nav aria-label="Main navigation"><a href="#stories">Stories</a><a href="#about">About</a><a href={`${basePath}/studio`}>Studio preview</a><a className="nav-cta" href="https://github.com/dawoodalbarakani/open-newsroom">GitHub <span aria-hidden="true">↗</span></a></nav>
+        <nav aria-label="Main navigation"><a href="/newsroom/">Public newsroom</a><a href="#about">About</a><a href={`${basePath}/studio`}>Studio preview</a><a className="nav-cta" href="https://github.com/dawoodalbarakani/open-newsroom">GitHub <span aria-hidden="true">↗</span></a></nav>
       </header>
       <section className="hero" id="about">
         <p className="eyebrow">THE OPEN EDITORIAL PLATFORM</p>
         <h1>Stories deserve<br/><em>a home of their own.</em></h1>
         <p className="hero-copy">A thoughtful, open-source newsroom for official news, announcements, and the ideas shaping what comes next.</p>
-        <a className="text-link" href="#stories">Explore the newsroom <span aria-hidden="true">↓</span></a>
+        <a className="text-link" href="/newsroom/">Explore the newsroom <span aria-hidden="true">↓</span></a>
         <div className="hero-art" aria-hidden="true"><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-core">N</div><span className="art-label label-one">OPEN BY DESIGN</span><span className="art-label label-two">PUBLISH WITH PURPOSE</span></div>
       </section>
       <section className="stories" id="stories">
