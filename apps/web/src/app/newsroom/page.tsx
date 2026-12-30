@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { apiRequest } from "@/lib/api";
 import "./newsroom.css";
 
-type Article = {
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";\n\ntype Article = {
   id: string; title: string; slug: string; summary: string; locale: "en" | "ar";
   publishedAt: string | null; updatedAt: string; body?: string;
 };
@@ -47,7 +47,7 @@ export default function PublicNewsroomPage() {
   return (
     <main className="public-newsroom" dir={isArabic ? "rtl" : "ltr"}>
       <header className="public-newsroom-header">
-        <a className="public-newsroom-brand" href="/"> <span>N</span> Open Newsroom</a>
+        <a className="public-newsroom-brand" href={basePath || "/"}> <span>N</span> Open Newsroom</a>
         <div className="public-newsroom-tools">
           <label className="sr-only" htmlFor="newsroom-locale">Language</label>
           <select id="newsroom-locale" value={locale} onChange={(event) => setLocale(event.target.value as "en" | "ar")}><option value="en">English</option><option value="ar">العربية</option></select>
