@@ -36,3 +36,19 @@ describe("authorizeOrganizationAction", () => {
     expect(authorizeOrganizationAction({ organizationId: "org-1", userId: "user-1", role: "owner", status: "suspended" }, "members.manage")).toBe(false);
   });
 });
+
+describe("organization media permissions", () => {
+  it.each(["owner", "admin", "editor", "author"] as const)("allows %s to read, upload and attach media", (role) => {
+    const member = { organizationId: "org-1", userId: "user-1", role, status: "active" as const };
+    expect(authorizeOrganizationAction(member, "media.read", "org-1")).toBe(true);
+    expect(authorizeOrganizationAction(member, "media.upload", "org-1")).toBe(true);
+    expect(authorizeOrganizationAction(member, "media.attach", "org-1")).toBe(true);
+  });
+
+  it("allows viewers to read media but not upload or attach it", () => {
+    const member = { organizationId: "org-1", userId: "user-1", role: "viewer" as const, status: "active" as const };
+    expect(authorizeOrganizationAction(member, "media.read", "org-1")).toBe(true);
+    expect(authorizeOrganizationAction(member, "media.upload", "org-1")).toBe(false);
+    expect(authorizeOrganizationAction(member, "media.attach", "org-1")).toBe(false);
+  });
+});
