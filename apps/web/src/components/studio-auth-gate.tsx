@@ -29,12 +29,12 @@ export function StudioAuthGate({ children }: { children: ReactNode }) {
   const router = useRouter();
   const { locale, toggleLocale } = useLocale();
   const ar = locale === "ar";
-  const copy = ar ? { loading: "جارٍ تحميل غرفة الأخبار…", connect: "تعذّر الاتصال بغرفة الأخبار", retry: "إعادة المحاولة", noMembership: "لا توجد عضوية نشطة في غرفة الأخبار", noMembershipHint: "تم تسجيل الدخول، لكن الحساب لا يملك عضوية نشطة في أي مؤسسة تحريرية.", newsroom: "غرفة الأخبار", activeNewsroom: "غرفة الأخبار النشطة", signOut: "تسجيل الخروج" } : { loading: "Loading your newsroom…", connect: "We couldn’t connect to your newsroom", retry: "Try again", noMembership: "No active newsroom membership", noMembershipHint: "Your account is signed in, but it does not have an active organization.", newsroom: "Newsroom", activeNewsroom: "Active newsroom", signOut: "Sign out" };
+  const copy = ar ? { loading: "جارٍ تحميل غرفة الأخبار…", connect: "تعذّر الاتصال بغرفة الأخبار", retry: "إعادة المحاولة", noMembership: "لا توجد عضوية نشطة في غرفة الأخبار", noMembershipHint: "تم تسجيل الدخول، لكن الحساب لا يملك عضوية نشطة في أي مؤسسة تحريرية.", newsroom: "غرفة الأخبار", activeNewsroom: "غرفة الأخبار النشطة", signOut: "تسجيل الخروج", invitations: "دعوات غرفة الأخبار", accept: "قبول الدعوة", accepting: "جارٍ القبول…", accepted: "تم قبول الدعوة" } : { loading: "Loading your newsroom…", connect: "We couldn’t connect to your newsroom", retry: "Try again", noMembership: "No active newsroom membership", noMembershipHint: "Your account is signed in, but it does not have an active organization.", newsroom: "Newsroom", activeNewsroom: "Active newsroom", signOut: "Sign out", invitations: "Newsroom invitations", accept: "Accept invitation", accepting: "Accepting…", accepted: "Invitation accepted" };
   const [session, setSession] = useState<StudioSession | null>(null);
   const [organizationId, setOrganizationId] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [attempt, setAttempt] = useState(0);
+  const [attempt, setAttempt] = useState(0);\n  const [acceptingInvitationId, setAcceptingInvitationId] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -64,7 +64,7 @@ export function StudioAuthGate({ children }: { children: ReactNode }) {
     return () => { active = false; };
   }, [attempt, router]);
 
-  async function signOut() {
+  async function acceptInvitation(membershipId: string) {\n    setAcceptingInvitationId(membershipId);\n    setError("");\n    try {\n      await apiRequest(`/organizations/invitations/${membershipId}/accept`, { method: "POST" });\n      setAttempt((value) => value + 1);\n    } catch (cause) {\n      setError(cause instanceof Error ? cause.message : "Unable to accept invitation");\n    } finally {\n      setAcceptingInvitationId("");\n    }\n  }\n\n  async function signOut() {
     try {
       await apiRequest("/auth/logout", { method: "POST" });
       router.replace("/studio/login");
@@ -76,10 +76,10 @@ export function StudioAuthGate({ children }: { children: ReactNode }) {
   if (loading) return <main className="studio-auth-state" aria-live="polite" dir={ar ? "rtl" : "ltr"}><span className="studio-auth-spinner" /><p>{copy.loading}</p></main>;
   if (error) return <main className="studio-auth-state" role="alert" dir={ar ? "rtl" : "ltr"}><strong>{copy.connect}</strong><p>{error}</p><Button onClick={() => setAttempt((value) => value + 1)}>{copy.retry}</Button></main>;
   if (!session) return null;
-  if (!session.organizations.length) return <main className="studio-auth-state" dir={ar ? "rtl" : "ltr"}><strong>{copy.noMembership}</strong><p>{copy.noMembershipHint}</p><Button onClick={signOut} variant="outline">{copy.signOut}</Button></main>;
+  if (!session.organizations.length) return <main className="studio-auth-state" dir={ar ? "rtl" : "ltr"}>{session.invitations.length ? <><strong>{copy.invitations}</strong><p>{copy.noMembershipHint}</p>{session.invitations.map((invitation) => <div className="studio-invitation-card" key={invitation.membershipId}><strong>{invitation.organizationName}</strong><small>{invitation.role}</small><Button disabled={acceptingInvitationId === invitation.membershipId} onClick={() => void acceptInvitation(invitation.membershipId)}>{acceptingInvitationId === invitation.membershipId ? copy.accepting : copy.accept}</Button></div>)}</> : <><strong>{copy.noMembership}</strong><p>{copy.noMembershipHint}</p></>}<Button onClick={signOut} variant="outline">{copy.signOut}</Button></main>;
 
   return (
-    <StudioSessionContext.Provider value={{ session, organizationId, setOrganizationId }}>
+    <StudioSessionContext.Provider value={{ session, organizationId, setOrganizationId, refreshSession: () => setAttempt((value) => value + 1) }}>
       <div className="studio-session-bar">
         <div><span className="studio-session-avatar">{session.user.displayName.slice(0, 1).toUpperCase()}</span><span><strong>{session.user.displayName}</strong><small>{session.user.email}</small></span></div>
         <label>{copy.newsroom}
