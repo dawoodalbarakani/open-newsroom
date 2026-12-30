@@ -72,9 +72,11 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
     setLoading(true);
     setError("");
     try {
-      const [detail, history] = await Promise.all([
+      const [detail, history, taxonomy, assignments] = await Promise.all([
         apiRequest<ArticleResponse>(basePath),
         apiRequest<RevisionsResponse>(`${basePath}/revisions`),
+        apiRequest<CategoriesResponse>(`/organizations/${encodeURIComponent(organizationId)}/categories`),
+        apiRequest<CategoriesResponse>(`${basePath}/categories`),
       ]);
       const nextValues: ArticleEditorValues = {
         title: detail.article.title,
@@ -263,6 +265,20 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
         </Card>
 
         <aside className="article-editor-aside">
+          {canManageTaxonomy && <Card>
+            <CardHeader><CardTitle>{copy.categories}</CardTitle></CardHeader>
+            <CardContent className="article-settings">
+              <label htmlFor="article-categories">{copy.categories}</label>
+              <select id="article-categories" multiple value={selectedCategoryIds}
+                onChange={(event) => setSelectedCategoryIds(Array.from(event.target.selectedOptions, (option) => option.value))}
+                disabled={!editable || savingCategories} className="article-category-select">
+                {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
+              </select>
+              <Button type="button" size="sm" onClick={() => void saveCategories()} disabled={!editable || savingCategories}>
+                {savingCategories ? (ar ? "جارٍ الحفظ…" : "Saving…") : copy.saveCategories}
+              </Button>
+            </CardContent>
+          </Card>}
           <Card>
             <CardHeader><CardTitle>{copy.settings}</CardTitle></CardHeader>
             <CardContent className="article-settings">
