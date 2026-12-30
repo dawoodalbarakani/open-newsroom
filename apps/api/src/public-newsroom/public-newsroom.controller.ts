@@ -2,7 +2,7 @@ import { BadRequestException, Controller, Get, NotFoundException, Param, Query }
 import { and, desc, eq } from "drizzle-orm";
 import { DatabaseService } from "../db/database.module";
 import { articles, organizations } from "../db/schema";
-import { toPublicArticle, type PublicArticleRecord } from "./public-newsroom";
+import { toPublicArticle } from "./public-newsroom";
 
 @Controller("public/newsrooms/:organizationSlug")
 export class PublicNewsroomController {
