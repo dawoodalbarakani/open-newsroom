@@ -43,3 +43,7 @@
 .public-category-list button { border: 1px solid #d6e0d8; border-radius: 999px; padding: 8px 14px; background: #fff; color: #506257; cursor: pointer; font-size: 11px; }
 .public-category-list button.active { border-color: #244432; background: #244432; color: #fff; }
 @media(max-width:560px) { .public-search-form { width: 100%; } .public-search-form button { padding-inline: 16px; } }
+
+.public-story-card .public-story-read { margin-top: auto; padding: 9px 0; color: #244432; font-size: 12px; font-weight: 700; text-decoration: none; }
+.public-story-card .public-story-read:hover { text-decoration: underline; text-underline-offset: 4px; }
+.public-seo-article { padding-top: 64px; padding-bottom: 90px; }
