@@ -62,7 +62,7 @@ export class PublicNewsroomController {
         const linkedArticles = await tx.select({ articleId: articleCategories.articleId }).from(articleCategories)
           .where(and(eq(articleCategories.organizationId, organization.id), eq(articleCategories.categoryId, matchedCategory.id)));
         if (!linkedArticles.length) return [];
-        conditions.push(inArray(articles.id, linkedArticles.map((item) => item.articleId)));
+        conditions.push(inArray(articles.id, linkedArticles.map((item: { articleId: string }) => item.articleId)));
       }
       return tx.select({
         id: articles.id, title: articles.title, slug: articles.slug, summary: articles.summary,
