@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { useStudioSession } from "@/components/studio-auth-gate";
+import { StudioNavigation } from "@/components/studio-navigation";
 import { useLocale } from "@/components/locale-provider";
 import { apiRequest } from "@/lib/api";
 import { canManageTeamMember, canManageTeamMembers, teamRoleLabel, teamStatusLabel, type TeamRole, type TeamStatus } from "@/lib/team-utils";
@@ -87,7 +88,7 @@ export function StudioTeam() {
     return members.filter((member) => `${member.displayName} ${member.email}`.toLocaleLowerCase().includes(normalized));
   }, [members, query]);
 
-  async function inviteMember(event: React.FormEvent<HTMLFormElement>) {
+  async function inviteMember(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!organizationId || !canManage || inviting) return;
     setInviting(true); setError(""); setNotice("");
