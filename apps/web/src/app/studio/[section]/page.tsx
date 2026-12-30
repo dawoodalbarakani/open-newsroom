@@ -8,6 +8,7 @@ import "./section.css";
 import "./stories.css";
 import { StudioSectionPlaceholder } from "@/components/studio-section-placeholder";
 import { StudioTeam } from "@/components/studio-team";
+import { StudioMedia } from "@/components/studio-media";
 
 const sections = ["stories", "media", "team", "settings", "help"] as const;
 
@@ -21,6 +22,7 @@ export default async function StudioSectionPage({ params }: { params: Promise<{ 
   const { section } = await params;
   if (!sections.includes(section as Section)) notFound();
   if (section === "team") return <StudioAuthGate><StudioTeam /></StudioAuthGate>;
+  if (section === "media") return <StudioAuthGate><StudioMedia /></StudioAuthGate>;
 
   if (section === "stories") {
     return <StudioAuthGate>
