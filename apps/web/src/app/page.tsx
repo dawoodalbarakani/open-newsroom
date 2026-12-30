@@ -13,7 +13,7 @@ export default function HomePage() {
         <p className="eyebrow">THE OPEN EDITORIAL PLATFORM</p>
         <h1>Stories deserve<br/><em>a home of their own.</em></h1>
         <p className="hero-copy">A thoughtful, open-source newsroom for official news, announcements, and the ideas shaping what comes next.</p>
-        <a className="text-link" href="/newsroom/">Explore the newsroom <span aria-hidden="true">↓</span></a>
+        <a className="text-link" href={`${basePath}/newsroom/`}>Explore the newsroom <span aria-hidden="true">↓</span></a>
         <div className="hero-art" aria-hidden="true"><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-core">N</div><span className="art-label label-one">OPEN BY DESIGN</span><span className="art-label label-two">PUBLISH WITH PURPOSE</span></div>
       </section>
       <section className="stories" id="stories">
