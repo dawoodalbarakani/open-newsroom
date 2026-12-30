@@ -3,7 +3,6 @@ import {
   Param, Post, Put, UseGuards,
 } from "@nestjs/common";
 import { and, asc, eq, inArray } from "drizzle-orm";
-import { AuthModule } from "../auth/auth.module";
 import { JwtAuthGuard } from "../auth/auth.guard";
 import { DatabaseService } from "../db/database.module";
 import { articleCategories, articles, categories } from "../db/schema";
