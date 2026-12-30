@@ -88,7 +88,9 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
       setArticle(detail.article);
       setValues(nextValues);
       setSavedValues(nextValues);
-      setRevisions(history.revisions);\n      setCategories(taxonomy.categories);\n      setSelectedCategoryIds(assignments.categories.map((category) => category.id));
+      setRevisions(history.revisions);
+      setCategories(taxonomy.categories);
+      setSelectedCategoryIds(assignments.categories.map((category) => category.id));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Unable to load this article");
     } finally {
