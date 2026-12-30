@@ -13,7 +13,6 @@ type Article = {
 };
 type Category = { id: string; name: string; slug: string; description: string };
 type NewsroomResponse = { newsroom: { name: string; slug: string }; articles: Article[] };
-type ArticleResponse = { newsroom: { name: string; slug: string }; article: Article };
 type CategoriesResponse = { categories: Category[] };
 
 export default function PublicNewsroomPage() {
@@ -25,7 +24,6 @@ export default function PublicNewsroomPage() {
   const [category, setCategory] = useState("");
   const [searchDraft, setSearchDraft] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
-  const [article, setArticle] = useState<Article | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -33,7 +31,7 @@ export default function PublicNewsroomPage() {
   useEffect(() => {
     if (!submitted || !organizationSlug.trim()) return;
     let cancelled = false;
-    setLoading(true); setError(""); setArticle(null);
+    setLoading(true); setError("");
     const params = new URLSearchParams({ locale });
     if (searchTerm) params.set("q", searchTerm);
     if (category) params.set("category", category);
@@ -52,16 +50,6 @@ export default function PublicNewsroomPage() {
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
   }, [organizationSlug, locale, searchTerm, category, submitted]);
-
-  async function openArticle(slug: string) {
-    setLoading(true); setError("");
-    try {
-      const result = await apiRequest<ArticleResponse>(`/public/newsrooms/${encodeURIComponent(organizationSlug.trim())}/articles/${encodeURIComponent(slug)}?locale=${locale}`);
-      setNewsroom(result.newsroom); setArticle(result.article);
-    } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "Unable to load this story");
-    } finally { setLoading(false); }
-  }
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -89,7 +77,7 @@ export default function PublicNewsroomPage() {
         </form>}
       </section>
       <section className="public-newsroom-content">
-        {newsroom && <div className="public-section-heading"><div><p className="public-eyebrow">{isArabic ? "أحدث المنشورات" : "LATEST STORIES"}</p><h2>{isArabic ? "من غرفة الأخبار" : "From the newsroom"}</h2></div>{article && <button className="back-to-stories" onClick={() => setArticle(null)}>{isArabic ? "كل الأخبار" : "All stories"}</button>}</div>}
+        {newsroom && <div className="public-section-heading"><div><p className="public-eyebrow">{isArabic ? "أحدث المنشورات" : "LATEST STORIES"}</p><h2>{isArabic ? "من غرفة الأخبار" : "From the newsroom"}</h2></div></div>}
         {newsroom && !article && <div className="public-newsroom-filters">
           <form className="public-search-form" onSubmit={submitSearch}>
             <label className="sr-only" htmlFor="public-story-search">{isArabic ? "ابحث في الأخبار" : "Search stories"}</label>
@@ -103,9 +91,8 @@ export default function PublicNewsroomPage() {
         </div>}
         {loading && <p className="newsroom-state" role="status">{isArabic ? "جارٍ التحميل…" : "Loading…"}</p>}
         {error && <p className="newsroom-error" role="alert">{error}</p>}
-        {article && <article className="public-article"><p className="public-eyebrow">{article.publishedAt ? new Date(article.publishedAt).toLocaleDateString(isArabic ? "ar" : "en", { dateStyle: "long" }) : ""}</p><h2>{article.title}</h2><p className="public-article-summary">{article.summary}</p><div className="public-article-body">{article.body}</div></article>}
-        {!article && newsroom && !loading && items.length === 0 && <p className="newsroom-state">{isArabic ? "لا توجد مقالات منشورة تطابق بحثك." : "No published stories match your search."}</p>}
-        {!article && <div className="public-story-grid">{items.map((item, index) => <article className="public-story-card" key={item.id}><span className="public-story-number">{String(index + 1).padStart(2, "0")}</span><p className="public-story-date">{item.publishedAt ? new Date(item.publishedAt).toLocaleDateString(isArabic ? "ar" : "en", { dateStyle: "medium" }) : ""}</p><h3>{item.title}</h3><p>{item.summary}</p><a className="public-story-read" href={`${basePath}/newsroom/${encodeURIComponent(organizationSlug.trim())}/${encodeURIComponent(item.slug)}/${locale}/`}>{isArabic ? "اقرأ القصة" : "Read story"} ↗</a></article>)}</div>}
+        {newsroom && !loading && items.length === 0 && <p className="newsroom-state">{isArabic ? "لا توجد مقالات منشورة تطابق بحثك." : "No published stories match your search."}</p>}
+        <div className="public-story-grid">{items.map((item, index) => <article className="public-story-card" key={item.id}><span className="public-story-number">{String(index + 1).padStart(2, "0")}</span><p className="public-story-date">{item.publishedAt ? new Date(item.publishedAt).toLocaleDateString(isArabic ? "ar" : "en", { dateStyle: "medium" }) : ""}</p><h3>{item.title}</h3><p>{item.summary}</p><a className="public-story-read" href={`${basePath}/newsroom/${encodeURIComponent(organizationSlug.trim())}/${encodeURIComponent(item.slug)}/${locale}/`}>{isArabic ? "اقرأ القصة" : "Read story"} ↗</a></article>)}</div>
       </section>
       <footer className="public-newsroom-footer"><span>OPEN NEWSROOM</span><span>{isArabic ? "نشر مستقل. معايير مفتوحة." : "Independent publishing. Open standards."}</span></footer>
     </main>
