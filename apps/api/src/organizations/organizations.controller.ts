@@ -81,7 +81,7 @@ export class OrganizationsController {
   ) {
     const email = body.email?.trim().toLowerCase();
     const role = body.role ?? "author";
-    if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) throw new BadRequestException("A valid email is required");
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new BadRequestException("A valid email is required");
     if (!(MEMBER_ROLES as readonly string[]).includes(role)) throw new BadRequestException("A valid non-owner member role is required");
     if (organization.role === "admin" && role === "admin") throw new BadRequestException("Only an owner can invite another administrator");
     const [user] = await this.database.db.select({ id: users.id }).from(users).where(eq(users.email, email)).limit(1);
