@@ -23,8 +23,8 @@ All endpoints require an authenticated session. Organization-scoped endpoints ad
 
 ## Invitation lifecycle and current limitations
 
-Invitations are currently limited to email addresses that already belong to registered accounts. Creating an invitation stores an `invited` membership; no email delivery provider is configured. The invited user must authenticate and accept the membership before it becomes active. Invitation discovery and acceptance UX, expiring/revocable invitation tokens, email delivery, audit events and rate limiting remain follow-up work.
+Invitations are currently limited to email addresses that already belong to registered accounts. Creating an invitation stores an `invited` membership; no email delivery provider is configured. The invited user must authenticate and accept the membership before it becomes active. Pending invitations are returned in the authenticated session and can be accepted from the Studio access screen or Team workspace. Expiring/revocable invitation tokens, email delivery, audit events and rate limiting remain follow-up work.
 
 ## Studio integration
 
-The Team workspace loads the active organization's member roster, filters by display name/email, creates invitations, and supports role and status changes for actors whose current membership permits those operations. The UI hides disallowed controls for usability; the API guard and controller remain the authorization boundary.
+The Team workspace loads the active organization's member roster, filters by display name/email, creates invitations, accepts incoming invitations, and supports role and status changes for actors whose current membership permits those operations. Accounts with no active organization can accept a pending invitation from the Studio access screen. The UI hides disallowed controls for usability; the API guard and controller remain the authorization boundary.
