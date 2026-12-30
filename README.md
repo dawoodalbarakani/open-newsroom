@@ -58,7 +58,11 @@ pnpm dev
 
 The web app runs on http://localhost:3000 and the API on http://localhost:4000.
 
-## Public newsroom\n\nThe static-export-compatible public reader is available at `/newsroom/`. Enter an organization slug to browse published articles in English or Arabic. The public API is documented in [Public newsroom](docs/public-newsroom.md). The web export is static; the API must be deployed separately for live article data.\n\n## Multi-tenant API (initial)
+## Public newsroom
+
+The static-export-compatible public reader is available at `/newsroom/`. Enter an organization slug to browse published articles in English or Arabic. The public API is documented in [Public newsroom](docs/public-newsroom.md). The web export is static; the API must be deployed separately for live article data.
+
+## Multi-tenant API (initial)
 
 - `POST /api/auth/register` — create a user and first organization; creator becomes its owner.
 - `POST /api/auth/login` — exchange credentials for a short-lived bearer token.
