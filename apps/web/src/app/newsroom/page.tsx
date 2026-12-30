@@ -78,7 +78,7 @@ export default function PublicNewsroomPage() {
       </section>
       <section className="public-newsroom-content">
         {newsroom && <div className="public-section-heading"><div><p className="public-eyebrow">{isArabic ? "أحدث المنشورات" : "LATEST STORIES"}</p><h2>{isArabic ? "من غرفة الأخبار" : "From the newsroom"}</h2></div></div>}
-        {newsroom && !article && <div className="public-newsroom-filters">
+        {newsroom && <div className="public-newsroom-filters">
           <form className="public-search-form" onSubmit={submitSearch}>
             <label className="sr-only" htmlFor="public-story-search">{isArabic ? "ابحث في الأخبار" : "Search stories"}</label>
             <input id="public-story-search" value={searchDraft} onChange={(event) => setSearchDraft(event.target.value)} placeholder={isArabic ? "ابحث في الأخبار…" : "Search stories…"} maxLength={120} />
