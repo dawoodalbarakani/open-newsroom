@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPublicArticle, getPublishedArticleIndex, publicBasePath, publicSiteUrl } from "@/lib/public-seo";
 import type { PublicArticleIndexEntry } from "@/lib/public-seo";
-import "../newsroom.css";
+import "../../../newsroom.css";
 
 type RouteParams = { organizationSlug: string; articleSlug: string; locale: string };
 
