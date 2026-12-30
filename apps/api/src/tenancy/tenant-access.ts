@@ -5,7 +5,7 @@ export type OrganizationAction = "organization.read" | "organization.update" | "
 export interface Membership { organizationId: string; userId: string; role: OrganizationRole; status: MembershipStatus; }
 const permissions: Record<OrganizationRole, ReadonlySet<OrganizationAction>> = {
   owner: new Set(["organization.read","organization.update","members.read","members.invite","members.manage","articles.read","articles.create","articles.update_own","articles.update_any","articles.review","articles.publish","articles.delete","media.read","media.upload","media.attach"]),
-  admin: new Set(["organization.read","organization.update","members.read","members.invite","members.manage","articles.read","articles.create","articles.update_own","articles.update_any","articles.review","articles.publish","articles.delete"]),
+  admin: new Set(["organization.read","organization.update","members.read","members.invite","members.manage","articles.read","articles.create","articles.update_own","articles.update_any","articles.review","articles.publish","articles.delete","media.read","media.upload","media.attach"]),
   editor: new Set(["organization.read","members.read","articles.read","articles.create","articles.update_own","articles.update_any","articles.review","articles.publish","media.read","media.upload","media.attach"]),
   author: new Set(["organization.read","articles.read","articles.create","articles.update_own","media.read","media.upload","media.attach"]),
   viewer: new Set(["organization.read","articles.read","media.read"]),
