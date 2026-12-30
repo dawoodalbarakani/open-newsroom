@@ -24,7 +24,7 @@ type PublicArticleResponse = {
 const apiBase = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "").replace(/\/$/, "");
 
 export const publicSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://dawoodalbarakani.github.io").replace(/\/$/, "");
-export const publicBasePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "/open-newsroom").replace(/\/$/, "");
+export const publicBasePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
 
 export function articlePath(entry: PublicArticleIndexEntry) {
   return `${publicBasePath}/newsroom/${encodeURIComponent(entry.organizationSlug)}/${encodeURIComponent(entry.articleSlug)}/${entry.locale}/`;
