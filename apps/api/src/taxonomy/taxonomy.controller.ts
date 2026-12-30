@@ -30,8 +30,8 @@ export class TaxonomyController {
     try { input = normalizeCategoryInput(body); }
     catch (error) { throw new BadRequestException(error instanceof Error ? error.message : "Invalid category"); }
     try {
-      const [category] = await this.database.withOrganizationScope(organization.id, (tx) =>
-        tx.insert(categories).values({ organizationId: organization.id, ...input }).returning());
+      const [category] = await this.database.withOrganizationScope(organization.id, async (tx) =>
+        await tx.insert(categories).values({ organizationId: organization.id, ...input }).returning());
       return { category };
     } catch (error) {
       if (error instanceof Error && error.message.includes("categories_org_slug_unique")) {
@@ -52,7 +52,7 @@ export class TaxonomyController {
     try { input = normalizeCategoryInput(body); }
     catch (error) { throw new BadRequestException(error instanceof Error ? error.message : "Invalid category"); }
     try {
-      const [category] = await this.database.withOrganizationScope(organization.id, (tx) => tx.update(categories)
+      const [category] = await this.database.withOrganizationScope(organization.id, async (tx) => await tx.update(categories)
         .set(input).where(and(eq(categories.id, categoryId), eq(categories.organizationId, organization.id))).returning());
       if (!category) throw new NotFoundException("Category not found");
       return { category };
@@ -67,7 +67,7 @@ export class TaxonomyController {
   @Delete("categories/:categoryId")
   @RequireOrganizationAction("taxonomy.manage")
   async remove(@CurrentOrganization() organization: OrganizationContext, @Param("categoryId") categoryId: string) {
-    const [deleted] = await this.database.withOrganizationScope(organization.id, (tx) => tx.delete(categories)
+    const [deleted] = await this.database.withOrganizationScope(organization.id, async (tx) => await tx.delete(categories)
       .where(and(eq(categories.id, categoryId), eq(categories.organizationId, organization.id))).returning({ id: categories.id }));
     if (!deleted) throw new NotFoundException("Category not found");
     return { success: true };
