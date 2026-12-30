@@ -5,6 +5,7 @@ describe("media upload validation", () => {
   it("normalizes file names and strips client-supplied path segments", () => {
     expect(normalizeMediaFilename("../../cover.png")).toBe("cover.png");
     expect(normalizeMediaFilename("")).toBe("upload");
+    expect(normalizeMediaFilename("cover\\u0000.png")).toBe("cover.png");
   });
 
   it("detects supported image formats from file signatures", () => {
