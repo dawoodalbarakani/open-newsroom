@@ -7,7 +7,7 @@ export default function HomePage() {
     <main>
       <header className="topbar">
         <a className="brand" href={basePath || "/"} aria-label="Open Newsroom home"><span className="brand-mark">N</span> Open Newsroom</a>
-        <nav aria-label="Main navigation"><a href="/newsroom/">Public newsroom</a><a href="#about">About</a><a href={`${basePath}/studio`}>Studio preview</a><a className="nav-cta" href="https://github.com/dawoodalbarakani/open-newsroom">GitHub <span aria-hidden="true">↗</span></a></nav>
+        <nav aria-label="Main navigation"><a href={`${basePath}/newsroom/`}>Public newsroom</a><a href="#about">About</a><a href={`${basePath}/studio`}>Studio preview</a><a className="nav-cta" href="https://github.com/dawoodalbarakani/open-newsroom">GitHub <span aria-hidden="true">↗</span></a></nav>
       </header>
       <section className="hero" id="about">
         <p className="eyebrow">THE OPEN EDITORIAL PLATFORM</p>
