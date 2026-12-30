@@ -1,5 +1,5 @@
 import { Controller, Get } from "@nestjs/common";
-import { asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq } from "drizzle-orm";
 import { DatabaseService } from "../db/database.module";
 import { articles, organizations } from "../db/schema";
 
@@ -21,7 +21,7 @@ export class PublicSitemapController {
           locale: articles.locale,
           updatedAt: articles.updatedAt,
         }).from(articles)
-          .where(eq(articles.status, "published"))
+          .where(and(eq(articles.organizationId, newsroom.id), eq(articles.status, "published"))!)
           .orderBy(desc(articles.updatedAt)),
       );
       for (const article of published) {
