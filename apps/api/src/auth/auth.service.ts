@@ -72,6 +72,14 @@ export class AuthService {
     }).from(organizationMemberships)
       .innerJoin(organizations, eq(organizations.id, organizationMemberships.organizationId))
       .where(and(eq(organizationMemberships.userId, userId), eq(organizationMemberships.status, "active")));
-    return { user, organizations: memberships };
+    const invitations = await this.database.db.select({
+      membershipId: organizationMemberships.id,
+      organizationId: organizations.id,
+      organizationName: organizations.name,
+      role: organizationMemberships.role,
+    }).from(organizationMemberships)
+      .innerJoin(organizations, eq(organizations.id, organizationMemberships.organizationId))
+      .where(and(eq(organizationMemberships.userId, userId), eq(organizationMemberships.status, "invited")));
+    return { user, organizations: memberships, invitations };
   }
 }
