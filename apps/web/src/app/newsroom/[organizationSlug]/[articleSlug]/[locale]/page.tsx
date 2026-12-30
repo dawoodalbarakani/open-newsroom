@@ -10,7 +10,13 @@ export const dynamicParams = false;
 
 export async function generateStaticParams(): Promise<RouteParams[]> {
   const entries = await getPublishedArticleIndex();
-  return entries.map((entry: PublicArticleIndexEntry) => ({
+  const staticEntries = entries.length ? entries : [{
+    organizationSlug: "_not-configured",
+    articleSlug: "_not-configured",
+    locale: "en" as const,
+    lastModified: new Date(0).toISOString(),
+  }];
+  return staticEntries.map((entry: PublicArticleIndexEntry) => ({
     organizationSlug: entry.organizationSlug,
     articleSlug: entry.articleSlug,
     locale: entry.locale,
