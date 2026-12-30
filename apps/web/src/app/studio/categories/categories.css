@@ -1,0 +1,11 @@
+.category-manager-layout { display: grid; grid-template-columns: minmax(260px, .85fr) minmax(0, 1.15fr); gap: 18px; margin-top: 24px; }
+.category-manager-form { display: flex; flex-direction: column; gap: 10px; }
+.category-manager-form label { font-size: 13px; font-weight: 600; }
+.category-manager-form textarea { width: 100%; border: 1px solid var(--input, #d8dfda); border-radius: 8px; padding: 10px 12px; background: transparent; color: inherit; resize: vertical; }
+.category-manager-actions, .category-manager-item-actions { display: flex; gap: 8px; align-items: center; }
+.category-manager-list { list-style: none; padding: 0; margin: 0 0 16px; }
+.category-manager-list li { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border, #e5e7eb); }
+.category-manager-list li:first-child { padding-top: 0; }
+.category-manager-list small { display: block; color: var(--muted-foreground, #66736b); margin-top: 3px; }
+.category-manager-list p { margin: 6px 0 0; color: var(--muted-foreground, #66736b); font-size: 13px; }
+@media (max-width: 800px) { .category-manager-layout { grid-template-columns: 1fr; } }

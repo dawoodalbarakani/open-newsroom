@@ -31,6 +31,8 @@ type Revision = {
 };
 type ArticleResponse = { article: Article };
 type RevisionsResponse = { revisions: Revision[] };
+type Category = { id: string; name: string; slug: string };
+type CategoriesResponse = { categories: Category[] };
 
 const emptyValues: ArticleEditorValues = { title: "", slug: "", summary: "", body: "", locale: "en" };
 
@@ -40,9 +42,9 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
   const { locale: uiLocale } = useLocale();
   const ar = uiLocale === "ar";
   const copy = ar ? {
-    back: "العودة إلى القصص", kicker: "مساحة التحرير", updated: "آخر تحديث", refresh: "تحديث", content: "محتوى القصة", headline: "العنوان الرئيسي", slug: "معرّف الرابط", summary: "الملخص", body: "نص المقال", placeholder: "اكتب قصتك…", unsaved: "تغييرات غير محفوظة", saved: "كل التغييرات محفوظة", save: "حفظ المسودة", saving: "جارٍ الحفظ…", settings: "إعدادات القصة", language: "اللغة", revisionNote: "تُحفظ التغييرات كإصدار جديد غير قابل للتعديل.", history: "سجل الإصدارات", noRevisions: "لا توجد إصدارات مسجلة.", loading: "جارٍ تحميل المقال…", openError: "تعذّر فتح هذا المقال", tryAgain: "إعادة المحاولة", locked: "هذه القصة {status}. التعديل متاح للمسودات فقط.", savedNotice: "تم حفظ المسودة وتسجيل إصدار جديد.", saveError: "تعذّر حفظ هذه المسودة", missing: "لم يتم اختيار قصة", missingHint: "افتح قصة من قائمة القصص لتحريرها.", editorOpening: "جارٍ فتح المحرر…", version: "الإصدار", workflowTitle: "إجراءات سير العمل", saveBeforeWorkflow: "احفظ التغييرات قبل تنفيذ إجراء تحريري.", workflowBusy: "جارٍ التنفيذ…", workflowSuccess: { "submit-review": "تم إرسال القصة للمراجعة.", approve: "تم اعتماد القصة.", "request-changes": "أُعيدت القصة إلى المسودات.", publish: "تم نشر القصة.", archive: "تمت أرشفة القصة." }, workflowLabels: { "submit-review": "إرسال للمراجعة", approve: "اعتماد القصة", "request-changes": "طلب تعديلات", publish: "نشر القصة", archive: "أرشفة القصة" }, state: { draft: "مسودة", in_review: "قيد المراجعة", approved: "معتمد", scheduled: "مجدول", published: "منشور", archived: "مؤرشف" }
+    back: "العودة إلى القصص", categories: "التصنيفات", saveCategories: "حفظ التصنيفات", categoriesSaved: "تم حفظ تصنيفات القصة.", kicker: "مساحة التحرير", updated: "آخر تحديث", refresh: "تحديث", content: "محتوى القصة", headline: "العنوان الرئيسي", slug: "معرّف الرابط", summary: "الملخص", body: "نص المقال", placeholder: "اكتب قصتك…", unsaved: "تغييرات غير محفوظة", saved: "كل التغييرات محفوظة", save: "حفظ المسودة", saving: "جارٍ الحفظ…", settings: "إعدادات القصة", language: "اللغة", revisionNote: "تُحفظ التغييرات كإصدار جديد غير قابل للتعديل.", history: "سجل الإصدارات", noRevisions: "لا توجد إصدارات مسجلة.", loading: "جارٍ تحميل المقال…", openError: "تعذّر فتح هذا المقال", tryAgain: "إعادة المحاولة", locked: "هذه القصة {status}. التعديل متاح للمسودات فقط.", savedNotice: "تم حفظ المسودة وتسجيل إصدار جديد.", saveError: "تعذّر حفظ هذه المسودة", missing: "لم يتم اختيار قصة", missingHint: "افتح قصة من قائمة القصص لتحريرها.", editorOpening: "جارٍ فتح المحرر…", version: "الإصدار", workflowTitle: "إجراءات سير العمل", saveBeforeWorkflow: "احفظ التغييرات قبل تنفيذ إجراء تحريري.", workflowBusy: "جارٍ التنفيذ…", workflowSuccess: { "submit-review": "تم إرسال القصة للمراجعة.", approve: "تم اعتماد القصة.", "request-changes": "أُعيدت القصة إلى المسودات.", publish: "تم نشر القصة.", archive: "تمت أرشفة القصة." }, workflowLabels: { "submit-review": "إرسال للمراجعة", approve: "اعتماد القصة", "request-changes": "طلب تعديلات", publish: "نشر القصة", archive: "أرشفة القصة" }, state: { draft: "مسودة", in_review: "قيد المراجعة", approved: "معتمد", scheduled: "مجدول", published: "منشور", archived: "مؤرشف" }
   } : {
-    back: "Back to stories", kicker: "EDITORIAL WORKSPACE", updated: "Updated", refresh: "Refresh", content: "Story content", headline: "Headline", slug: "URL slug", summary: "Summary", body: "Article body", placeholder: "Write your story…", unsaved: "Unsaved changes", saved: "All changes saved", save: "Save draft", saving: "Saving…", settings: "Story settings", language: "Language", revisionNote: "Changes are saved as a new immutable revision.", history: "Revision history", noRevisions: "No revisions recorded.", loading: "Loading article…", openError: "Unable to open this article", tryAgain: "Try again", locked: "This story is {status}. Editing is currently available for drafts only.", savedNotice: "Draft saved. A new revision was recorded.", saveError: "Unable to save this draft", missing: "No story selected", missingHint: "Open a story from the Stories list to edit it.", editorOpening: "Opening editor…", version: "Version", workflowTitle: "Editorial workflow", saveBeforeWorkflow: "Save your changes before taking an editorial action.", workflowBusy: "Working…", workflowSuccess: { "submit-review": "Story submitted for editorial review.", approve: "Story approved.", "request-changes": "Story returned to drafts.", publish: "Story published.", archive: "Story archived." }, workflowLabels: { "submit-review": "Submit for review", approve: "Approve story", "request-changes": "Request changes", publish: "Publish story", archive: "Archive story" }, state: { draft: "Draft", in_review: "In review", approved: "Approved", scheduled: "Scheduled", published: "Published", archived: "Archived" }
+    back: "Back to stories", categories: "Categories", saveCategories: "Save categories", categoriesSaved: "Story categories saved.", kicker: "EDITORIAL WORKSPACE", updated: "Updated", refresh: "Refresh", content: "Story content", headline: "Headline", slug: "URL slug", summary: "Summary", body: "Article body", placeholder: "Write your story…", unsaved: "Unsaved changes", saved: "All changes saved", save: "Save draft", saving: "Saving…", settings: "Story settings", language: "Language", revisionNote: "Changes are saved as a new immutable revision.", history: "Revision history", noRevisions: "No revisions recorded.", loading: "Loading article…", openError: "Unable to open this article", tryAgain: "Try again", locked: "This story is {status}. Editing is currently available for drafts only.", savedNotice: "Draft saved. A new revision was recorded.", saveError: "Unable to save this draft", missing: "No story selected", missingHint: "Open a story from the Stories list to edit it.", editorOpening: "Opening editor…", version: "Version", workflowTitle: "Editorial workflow", saveBeforeWorkflow: "Save your changes before taking an editorial action.", workflowBusy: "Working…", workflowSuccess: { "submit-review": "Story submitted for editorial review.", approve: "Story approved.", "request-changes": "Story returned to drafts.", publish: "Story published.", archive: "Story archived." }, workflowLabels: { "submit-review": "Submit for review", approve: "Approve story", "request-changes": "Request changes", publish: "Publish story", archive: "Archive story" }, state: { draft: "Draft", in_review: "In review", approved: "Approved", scheduled: "Scheduled", published: "Published", archived: "Archived" }
   };
   const formatStatus = (status: ArticleStatus) => copy.state[status];
   const formatDate = (value: string) => new Intl.DateTimeFormat(uiLocale === "ar" ? "ar-YE" : "en", { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
@@ -50,6 +52,10 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
   const [values, setValues] = useState<ArticleEditorValues>(emptyValues);
   const [savedValues, setSavedValues] = useState<ArticleEditorValues>(emptyValues);
   const [revisions, setRevisions] = useState<Revision[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [selectedCategoryIds, setSelectedCategoryIds] = useState<string[]>([]);
+  const [savingCategories, setSavingCategories] = useState(false);
+  const canManageTaxonomy = ["owner", "admin", "editor"].includes(organizationRole);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -66,9 +72,11 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
     setLoading(true);
     setError("");
     try {
-      const [detail, history] = await Promise.all([
+      const [detail, history, taxonomy, assignments] = await Promise.all([
         apiRequest<ArticleResponse>(basePath),
         apiRequest<RevisionsResponse>(`${basePath}/revisions`),
+        apiRequest<CategoriesResponse>(`/organizations/${encodeURIComponent(organizationId)}/categories`),
+        apiRequest<CategoriesResponse>(`${basePath}/categories`),
       ]);
       const nextValues: ArticleEditorValues = {
         title: detail.article.title,
@@ -81,6 +89,8 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
       setValues(nextValues);
       setSavedValues(nextValues);
       setRevisions(history.revisions);
+      setCategories(taxonomy.categories);
+      setSelectedCategoryIds(assignments.categories.map((category) => category.id));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Unable to load this article");
     } finally {
@@ -137,6 +147,22 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
     }
   }
 
+
+  async function saveCategories() {
+    if (!article || !canManageTaxonomy || savingCategories) return;
+    setSavingCategories(true); setError(""); setNotice("");
+    try {
+      await apiRequest(`${basePath}/categories`, {
+        method: "PUT",
+        body: JSON.stringify({ categoryIds: selectedCategoryIds }),
+      });
+      setNotice(copy.categoriesSaved);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : copy.saveError);
+    } finally {
+      setSavingCategories(false);
+    }
+  }
 
   async function runWorkflowAction(action: ArticleWorkflowAction) {
     if (!article || dirty || saving || workflowAction) return;
@@ -241,6 +267,20 @@ export function StudioArticleEditor({ articleId }: { articleId: string }) {
         </Card>
 
         <aside className="article-editor-aside">
+          {canManageTaxonomy && <Card>
+            <CardHeader><CardTitle>{copy.categories}</CardTitle></CardHeader>
+            <CardContent className="article-settings">
+              <label htmlFor="article-categories">{copy.categories}</label>
+              <select id="article-categories" multiple value={selectedCategoryIds}
+                onChange={(event) => setSelectedCategoryIds(Array.from(event.target.selectedOptions, (option) => option.value))}
+                disabled={!editable || savingCategories} className="article-category-select">
+                {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
+              </select>
+              <Button type="button" size="sm" onClick={() => void saveCategories()} disabled={!editable || savingCategories}>
+                {savingCategories ? (ar ? "جارٍ الحفظ…" : "Saving…") : copy.saveCategories}
+              </Button>
+            </CardContent>
+          </Card>}
           <Card>
             <CardHeader><CardTitle>{copy.settings}</CardTitle></CardHeader>
             <CardContent className="article-settings">

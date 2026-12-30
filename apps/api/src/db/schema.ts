@@ -42,6 +42,32 @@ export const articles = pgTable("articles", {
   localeCheck: check("articles_locale_check", sql.raw("locale IN ('en', 'ar')")),
 }));
 
+export const categories = pgTable("categories", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  organizationId: uuid("organization_id").notNull().references(() => organizations.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  slug: text("slug").notNull(),
+  description: text("description").notNull().default(""),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => ({
+  organizationSlugUnique: uniqueIndex("categories_org_slug_unique").on(table.organizationId, table.slug),
+  organizationNameIndex: index("categories_org_name_idx").on(table.organizationId, table.name),
+  nameLengthCheck: check("categories_name_length_check", sql.raw("char_length(name) BETWEEN 1 AND 80")),
+  slugCheck: check("categories_slug_check", sql.raw("slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'")),
+  descriptionLengthCheck: check("categories_description_length_check", sql.raw("char_length(description) <= 240")),
+}));
+
+export const articleCategories = pgTable("article_categories", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  organizationId: uuid("organization_id").notNull().references(() => organizations.id, { onDelete: "cascade" }),
+  articleId: uuid("article_id").notNull().references(() => articles.id, { onDelete: "cascade" }),
+  categoryId: uuid("category_id").notNull().references(() => categories.id, { onDelete: "cascade" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => ({
+  articleCategoryUnique: uniqueIndex("article_categories_article_category_unique").on(table.articleId, table.categoryId),
+  organizationCategoryIndex: index("article_categories_org_category_idx").on(table.organizationId, table.categoryId),
+}));
+
 export const articleRevisions = pgTable("article_revisions", {
   id: uuid("id").defaultRandom().primaryKey(),
   organizationId: uuid("organization_id").notNull().references(() => organizations.id, { onDelete: "cascade" }),

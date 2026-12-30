@@ -1,21 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, CircleHelp, Image, LayoutDashboard, Settings2, Users } from "lucide-react";
+import { ArrowUpRight, BookOpen, CircleHelp, Image, LayoutDashboard, Settings2, Users, Tags } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 
-type StudioSection = "overview" | "stories" | "media" | "team" | "settings" | "help";
+type StudioSection = "overview" | "stories" | "media" | "team" | "categories" | "settings" | "help";
 
 const labels = {
   en: {
     workspace: "WORKSPACE", manage: "MANAGE", currentWorkspace: "Your newsroom",
-    overview: "Overview", stories: "Stories", media: "Media library", team: "Team",
+    overview: "Overview", stories: "Stories", media: "Media library", team: "Team", categories: "Categories",
     settings: "Settings", help: "Help center", openSource: "OPEN SOURCE PLATFORM",
     selfHost: "Self-host your newsroom and keep control of your stories.", explore: "Explore the project",
   },
   ar: {
     workspace: "مساحة العمل", manage: "الإدارة", currentWorkspace: "غرفة أخبارك",
-    overview: "نظرة عامة", stories: "القصص", media: "مكتبة الوسائط", team: "الفريق",
+    overview: "نظرة عامة", stories: "القصص", media: "مكتبة الوسائط", team: "الفريق", categories: "التصنيفات",
     settings: "الإعدادات", help: "مركز المساعدة", openSource: "منصة مفتوحة المصدر",
     selfHost: "استضف غرفة أخبارك بنفسك واحتفظ بالتحكم في قصصك.", explore: "استكشف المشروع",
   },
@@ -29,6 +29,7 @@ export function StudioNavigation({ activeSection }: { activeSection: StudioSecti
     { id: "stories" as const, href: "/studio/stories", label: t.stories, Icon: BookOpen },
     { id: "media" as const, href: "/studio/media", label: t.media, Icon: Image },
     { id: "team" as const, href: "/studio/team", label: t.team, Icon: Users },
+    { id: "categories" as const, href: "/studio/categories", label: t.categories, Icon: Tags },
   ];
   const manage = [
     { id: "settings" as const, href: "/studio/settings", label: t.settings, Icon: Settings2 },
