@@ -33,6 +33,7 @@ jobs:
       - run: pnpm --filter @open-newsroom/web build
         env:
           NEXT_PUBLIC_BASE_PATH: /open-newsroom
+          NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/web/out
