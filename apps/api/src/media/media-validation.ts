@@ -1,7 +1,7 @@
 export const MAX_MEDIA_BYTES = 8 * 1024 * 1024;
 export type SupportedImageMime = "image/jpeg" | "image/png" | "image/gif" | "image/webp";
 
-export function normalizeMediaFilename(value: string): string {
+  const normalized = value.replace(/\\/g, "/").split("/").pop()?.replace(/[\u0000-\u001f\u007f]/g, "").trim() ?? "";
   const normalized = value.replace(/\\/g, "/").split("/").pop()?.replace(/[\\x00-\\x1f\\x7f]/g, "").trim() ?? "";
   return normalized.slice(0, 180) || "upload";
 }
