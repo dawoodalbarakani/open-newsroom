@@ -52,7 +52,7 @@ export default async function PublicArticlePage({ params }: { params: Promise<Ro
 
   const { newsroom, article } = result;
   const ar = locale === "ar";
-  const backHref = `${publicBasePath}/newsroom/?organization=${encodeURIComponent(organizationSlug)}&locale=${locale}`;
+  const backHref = `${publicBasePath}/newsroom/`;
   return (
     <main className="public-newsroom" dir={ar ? "rtl" : "ltr"} lang={locale}>
       <header className="public-newsroom-header">
